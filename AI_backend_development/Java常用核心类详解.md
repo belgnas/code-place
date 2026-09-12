@@ -338,7 +338,7 @@ Math.pow(2, 10)     // 1024.0   幂（返回 double）
 Math.sqrt(16)       // 4.0      平方根（返回 double）
 Math.ceil(3.1)      // 4.0      向上取整（返回 double）
 Math.floor(3.9)     // 3.0      向下取整（返回 double）
-Math.round(3.5)     // 4        四舍五入（返回 int/long）
+Math.round(3.5)     // 4        等价 floor(x+0.5)：正数像四舍五入，负数不是（-3.5 → -3）
 Math.log(Math.E)    // 1.0      自然对数
 
 Math.PI             // 3.141592653589793
@@ -451,7 +451,16 @@ try {
 }
 ```
 
-> ⚠️ `finally` 在 `return` 之前执行——Java 最常考的陷阱之一。
+> ⚠️ **`finally` 有三个层次，越往后越咬人：**
+>
+> 1. **执行时机**：无论是否异常、无论 `try` 里有没有 `return`，`finally` 都执行；且**在 `return` 真正返回之前**执行。
+> 2. **返回值在进入 `finally` 之前就已确定**：
+>    `try { int x = 1; return x; } finally { x = 2; }` → 返回 **1**（`x` 的值早已被取走，改它不影响返回值）。
+> 3. **在 `finally` 里写 `return` 会出大事**（面试高频，实际开发中明确禁止）：
+>    - **覆盖返回值**：`try { return 1; } finally { return 2; }` → 返回 **2**；
+>    - **吞掉异常**：`try { throw new RuntimeException(); } finally { return 42; }` → 异常**被吃掉**，方法正常返回 **42**，而且**编译器毫无警告**。
+>
+> **结论**：`finally` 里只做清理（关流、释放锁），**永远不要写 `return`**。
 
 ### 6.3 捕获多种异常
 
@@ -738,7 +747,9 @@ for (String s : list) { }
 for (int i = 0; i < list.size(); i++) { }
 ```
 
-> 类比 C++：和 `std::vector` 一样——底层数组、扩容翻倍、随机访问 O(1)、中间插入 O(n)。
+> 类比 C++：和 `std::vector` 一样——底层数组、自动扩容、随机访问 O(1)、中间插入 O(n)。
+> 但**扩容倍数不同**：Java `ArrayList` 扩容约 **1.5 倍**（新容量 = 旧容量 + 旧容量 >> 1），
+> 而 libstdc++ 的 `std::vector` 通常翻倍（2 倍）。注意别把两个语言的习惯记反。
 
 **LinkedList** — 双向链表
 
@@ -908,6 +919,11 @@ Collections.min(list);                   // 1
 Collections.frequency(list, 3);          // 元素 3 出现次数
 ```
 
+> ⚠️ **`Arrays.asList` 陷阱**：它返回的是**定长列表**（固定大小的视图），
+> 可以 `set` 修改元素、可以 `sort`，但**不能 `add` / `remove`**，否则抛
+> `UnsupportedOperationException`。需要可变列表时用
+> `new ArrayList<>(Arrays.asList(3, 1, 2))` 包一层。
+
 ### 8.6 Java 集合 vs C++ STL 对照表
 
 | Java | C++ STL | 底层结构 | 复杂度 |
@@ -1071,7 +1087,7 @@ return Optional.ofNullable(userMapper.selectById(id))
 | 包装类 | int↔Integer | null 拆箱 → NPE |
 | Integer 缓存 | `-128~127` | 两个 Integer 比数值用 `equals` |
 | Math/Arrays | 静态工具方法 | `copyOf` 超界补默认值不报错 |
-| 异常 | 受检 vs 非受检 | `finally` 在 `return` 前执行 |
+| 异常 | 受检 vs 非受检 | `finally` 里别写 `return`：会覆盖返回值并吞掉异常 |
 | 泛型 | 编译期类型检查 | 不接受基本类型；PECS 通配符 |
 | 集合 | List/Set/Map | 遍历时删除 → ConcurrentModificationException |
 | 函数式 | Lambda/Stream/Optional | Stream 中间操作惰性；别用 `Optional.get()` |

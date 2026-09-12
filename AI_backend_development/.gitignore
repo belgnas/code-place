@@ -1,0 +1,8 @@
+# DeepSeek Harness 工作区级配置（技能定义、临时文件），不属于学习产出
+.dsh/
+
+# Java 编译产物：只提交 .java 源码，不提交 .class
+*.class
+
+# 构建输出目录
+output/

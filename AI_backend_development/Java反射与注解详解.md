@@ -17,7 +17,7 @@
    - 1.4 [用反射读写字段（Field）](#14-用反射读写字段field)
    - 1.5 [用反射调用方法（Method）](#15-用反射调用方法method)
    - 1.6 [引号 vs 无引号：反射代码的关键规则](#16-引号-vs-无引号反射代码的关键规则)
-   - 1.7 [反射 vs 直接调用：什么时候用反射](#17-反射-vs-直接调用什么时候用反射)
+   - 1.7 [反射 vs 直接调用：什么时候使用反射](#17-反射-vs-直接调用什么时候使用反射)
 2. [注解（Annotation）：给代码贴标签](#2-注解annotation给代码贴标签)
    - 2.1 [注解不是普通注释，而是结构化信息](#21-注解不是普通注释而是结构化信息)
    - 2.2 [Spring 如何读标签并做事](#22-spring-如何读标签并做事)
@@ -28,7 +28,18 @@
    - 2.7 [元注解 `@Target`：规定注解能贴在哪里](#27-元注解-target规定注解能贴在哪里)
    - 2.8 [元注解 `@Retention`：规定注解保存到什么时候](#28-元注解-retention规定注解保存到什么时候)
    - 2.9 [注解元素：必填值、默认值与合法类型](#29-注解元素必填值默认值与合法类型)
+   - 2.10 [元注解 `@Documented`：让注解进入 API 文档](#210-元注解-documented让注解进入-api-文档)
+   - 2.11 [元注解 `@Inherited`：让类注解沿父类链生效](#211-元注解-inherited让类注解沿父类链生效)
+   - 2.12 [元注解 `@Repeatable`：允许重复使用同类注解](#212-元注解-repeatable允许重复使用同类注解)
 3. [反射 + 注解：手写迷你 IoC 容器](#3-反射--注解手写迷你-ioc-容器)
+   - 3.1 [先弄懂两个词：IoC 与 DI](#31-先弄懂两个词ioc-与-di)
+   - 3.2 [迷你容器的蓝图](#32-迷你容器的蓝图)
+   - 3.3 [第一步：定义两个注解](#33-第一步定义两个注解)
+   - 3.4 [第二步：编写两个业务类](#34-第二步编写两个业务类)
+   - 3.5 [第三步：容器本体](#35-第三步容器本体)
+   - 3.6 [三个容易想错的点](#36-三个容易想错的点)
+   - 3.7 [bean 是实例引用，不是类模板副本](#37-bean-是实例引用不是类模板副本)
+   - 3.8 [实际运行](#38-实际运行)
 
 ---
 
@@ -201,9 +212,27 @@ c.setAccessible(true);   // 强行开锁
 Object book = c.newInstance("偷偷创建");   // ✅ 成功创建
 ```
 
-> **封装在框架面前是名义上的**——只要有反射 + `setAccessible(true)`，任何 private 成员都能被访问。
+> **封装在框架面前是名义上的**——对**应用自己的类**（classpath 上的类）而言，只要有反射 + `setAccessible(true)`，private 成员都能被访问。
 >
-> 这也是为什么"安全敏感的代码不能只靠 private 保护"——运行时反射能绕过一切访问控制。
+> ⚠️ **但这个结论有边界，而 JDK 9 之后正好踩在边界上**：模块系统引入后，JDK 内部模块（`java.base` 等）的私有成员默认**不对外打开**，反射会直接抛异常：
+
+```java
+Field f = String.class.getDeclaredField("value");
+f.setAccessible(true);
+// JDK 24 实测：java.lang.reflect.InaccessibleObjectException:
+//   module java.base does not "opens java.lang" to unnamed module
+```
+
+| 反射目标 | JDK 24 实测结果 |
+|---|---|
+| 自己写的类（classpath，未命名模块）的 private 字段 | ✅ 可读写（本文所有示例都属于这一类） |
+| JDK 内部私有成员（`String.value`、`ArrayList.elementData` 等） | ❌ `InaccessibleObjectException` |
+
+> 真要访问，需要启动参数 `--add-opens java.base/java.lang=ALL-UNNAMED` 显式"开门"——但正确做法是不要依赖 JDK 的内部实现，因为内部结构不是 API。
+>
+> 另外注意：JDK 24 已经**移除** `SecurityManager`（JEP 486），那套"安全管理器"机制没了，但**模块强封装依然生效**——这两件事容易被混为一谈。
+>
+> 所以更准确的说法是：**private 挡不住反射，但模块边界能。**
 
 ---
 
@@ -1103,7 +1132,7 @@ Java 不允许把上面这行写成 `@Route("/books", method = "POST")`。`@Rout
 
 #### 注解元素允许哪些类型
 
-注解数据必须能在编译阶段写入类文件，因此可使用的类型受到限制。常见合法类型包括：
+注解数据必须能在编译阶段写入 `.class` 文件，因此可使用的类型受到限制。常见合法类型包括：
 
 | 类型类别 | 示例 |
 |----------|------|
@@ -1128,16 +1157,143 @@ public @interface TaskInfo {
 
 以下类型不能作为注解元素类型：
 
+
 ```java
 List<String> tags();   // 错误：不能使用集合
 Object value();        // 错误：不能使用任意 Object
 User user();           // 错误：不能使用普通自定义对象
+String[][] groups();   // 错误：不能使用多维数组
 ```
 
-还要注意两个限制：
+#### 为什么数组合法，`List` 却不合法
 
-- 注解元素不能使用 `null` 作为默认值；
-- 数组默认值可以写成空数组 `{}`，表示没有元素。
+先从“固定格式表单”理解。假设档案系统只规定了以下栏目格式：
+
+```text
+整数、文字、类型名称、枚举值、嵌套表单、同类数据列表
+```
+
+只要填写的数据属于这些固定格式，档案就能被稳定保存和读取。`String[]` 对应“同类数据列表”，格式明确：先记录元素数量，再依次记录每个字符串。
+
+`List<String>` 则不是一种固定的底层数据格式，而是 Java 集合框架中的一个**接口类型**。程序运行时可能使用不同实现：
+
+```java
+new ArrayList<String>();
+new LinkedList<String>();
+```
+
+如果注解允许 `List<String>`，编译器还需要面对一系列额外问题：
+
+- 应该创建 `ArrayList` 还是 `LinkedList`？
+- 集合对象应在什么时候通过构造方法创建？
+- 是否允许可变集合，以及修改后如何反映到注解元数据？
+- 泛型经过类型擦除后，运行时如何稳定表达元素类型？
+
+这些都超出了“静态元数据”的职责。
+
+从底层看，Java 的 `.class` 文件规范专门为注解值规定了一套有限的编码格式，其中包括：
+
+- 常量值，如整数和字符串；
+- 枚举常量；
+- 类类型；
+- 嵌套注解；
+- 由合法注解值组成的数组。
+
+数组是这套**注解元数据格式本身支持的结构**，并不是因为任意 Java 容器都可以写进注解。`List`、`Set`、`Map` 以及普通对象都不在这套格式中，所以不能作为注解元素类型。
+
+还要区分“源码里的数组语法”和“运行时普通数组对象”：
+
+```java
+@TaskInfo(tags = {"database", "backup"})
+```
+
+编译器会把这两个字符串按注解数组格式写入 `.class`。更具体地说，字符串内容会进入类文件的常量池，注解属性使用类文件规范规定的数组结构记录各个元素，而不是在编译时执行 `new String[]` 并把普通堆对象保存进文件。
+
+运行时通过反射读取注解时，JDK通常会向调用方提供一个实现该注解接口的代理对象：
+
+```java
+TaskInfo taskInfo = method.getAnnotation(TaskInfo.class);
+String[] first = taskInfo.tags();
+String[] second = taskInfo.tags();
+```
+
+对于数组类型的注解元素，`tags()` 返回的是数组值的副本，而不是允许外部直接修改注解内部状态的共享数组。因而通常有：
+
+```java
+System.out.println(first == second);   // false
+```
+
+即使修改第一次得到的数组，也不会改变之后再次读取到的注解值：
+
+```java
+first[0] = "changed";
+System.out.println(taskInfo.tags()[0]);   // 仍是原来的值
+```
+
+这种做法称为**防御性复制（defensive copy）**：把可变数组交给外部时返回副本，避免外部修改内部保存的数据。
+
+需要准确区分两件事：
+
+- `getAnnotation(TaskInfo.class)` 负责取得注解对象；
+- `taskInfo.tags()` 负责读取数组元素，并返回数组副本。
+
+不能笼统地说“每次读取注解都会重新构造整个注解和数组”。这里明确发生防御性复制的是数组类型注解元素的读取结果。
+
+因此可以简记为：
+
+> 注解是编译期写入的静态元数据；数组属于注解格式支持的固定结构，而 `List` 是需要具体实现和运行时对象语义的集合抽象。
+
+#### 为什么只允许一维数组
+
+注解规范允许“合法元素类型的一维数组”，但数组的元素类型本身不能再是数组。因此：
+
+```java
+String[] tags();       // 合法
+Class<?>[] handlers(); // 合法
+String[][] groups();   // 不合法
+int[][] matrix();      // 不合法
+```
+
+如果确实需要表达分组或二维结构，可以定义一个嵌套注解，再使用该注解的一维数组：
+
+```java
+public @interface Group {
+    String name();
+    String[] members();
+}
+
+public @interface Groups {
+    Group[] value();
+}
+```
+
+使用时：
+
+```java
+@Groups({
+    @Group(name = "admin", members = {"Alice", "Bob"}),
+    @Group(name = "guest", members = {"Carol"})
+})
+```
+
+#### 注解元素不能使用 `null`
+
+注解元素不能使用 `null` 作为默认值：
+
+```java
+String name() default null;   // 编译错误
+```
+
+如果需要表达“未指定”，通常为不同类型约定不同的**哨兵值**：
+
+```java
+String name() default "";              // String：空字符串表示未指定
+int level() default -1;                 // int：-1 表示未指定
+String[] tags() default {};             // 数组：空数组表示未指定
+Class<?> handler() default Void.class;  // Class：Void.class 表示未指定
+```
+
+哨兵值必须与注解元素的声明类型一致，因此 `String name()` 不能使用 `-1`，`int level()` 也不能使用 `""`。读取注解的程序需要按照约定判断这些特殊值。
 
 #### 小结
 
@@ -1147,9 +1303,1081 @@ User user();           // 错误：不能使用普通自定义对象
 | `int level() default 1;` | 默认值为 `1` 的整数元素 |
 | `String value();` | 使用时可省略 `value =` |
 | `String[] tags() default {};` | 默认是空数组的字符串数组元素 |
+| `List<String> tags();` | 非法，集合不属于注解值格式 |
+| `String[][] groups();` | 非法，注解元素不支持多维数组 |
+
+### 2.10 元注解 `@Documented`：让注解进入 API 文档
+
+#### 它解决什么问题
+
+Java 项目常使用 Javadoc 从源码生成 API 文档。默认情况下，一个自定义注解即使贴在公开类或方法上，也不一定显示在生成的 API 文档中。
+
+可以把源代码比作产品内部档案，把 Javadoc 比作交付给使用者的产品说明书：
+
+- 有些标签只供程序内部处理，不必印进说明书；
+- 有些标签会影响 API 使用方式，应当展示在说明书中。
+
+`@Documented` 的作用就是声明：
+
+> 使用 Javadoc 生成 API 文档时，应把这个注解一并展示在被标记的程序元素上。
+
+#### 定义一个会进入文档的注解
+
+```java
+import java.lang.annotation.Documented;
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
+@Documented
+@Target(ElementType.METHOD)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface ImportantApi {
+    String reason();
+}
+```
+
+使用该注解：
+
+```java
+public class UserService {
+
+    @ImportantApi(reason = "调用后将永久删除用户")
+    public void deleteUser() {
+    }
+}
+```
+
+使用 Javadoc 工具为 `UserService` 生成文档时，`@ImportantApi(...)` 会作为该方法声明信息的一部分出现在 API 文档中，提醒 API 使用者注意其含义。
+
+如果 `ImportantApi` 的定义中没有 `@Documented`，注解仍可正常使用，但 Javadoc 默认不会把它作为被标记元素的文档信息展示出来。
+
+#### `@Documented` 不会做什么
+
+`@Documented` 只影响 **Javadoc 文档生成**，不会决定程序逻辑：
+
+- 不会自动执行注解对应的业务处理；
+- 不会决定注解可以贴在哪里；
+- 不会决定注解能保留到哪个阶段；
+- 不会让原本不能被反射读取的注解突然变得可读；
+- 不会改变被标记方法的调用结果。
+
+因此下面三个元注解各司其职：
+
+```java
+@Documented
+@Target(ElementType.METHOD)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface ImportantApi {
+    String reason();
+}
+```
+
+| 元注解 | 回答的问题 |
+|--------|------------|
+| `@Documented` | 生成 Javadoc 时，是否展示该注解？ |
+| `@Target` | 该注解允许贴在哪里？ |
+| `@Retention` | 该注解保留到哪个阶段？ |
+
+#### 什么时候适合使用
+
+如果一个注解会影响公开 API 的使用方式，通常适合加上 `@Documented`，例如：
+
+- 标记接口已经过时；
+- 标记调用者必须满足的约束；
+- 标记线程安全特征；
+- 标记权限、事务或稳定性语义。
+
+仅供框架内部扫描、且不需要 API 使用者关心的注解，则可以根据文档设计决定是否添加。
+
+> `@Documented` 关注“给阅读 API 文档的人看什么”，`@Retention` 关注“程序运行时还能否取得注解”。两者解决的是不同问题。
+
+### 2.11 元注解 `@Inherited`：让类注解沿父类链生效
+
+#### 先理解“继承注解”
+
+假设一个家族的族谱首页写着“本家族采用某项传统”。后代页面即使没有重复抄写，也可以沿着父系关系查到这项传统。
+
+`@Inherited` 提供了类似规则：当某个**类注解**被 `@Inherited` 标记后，反射查询子类时可以沿着 `extends` 父类链查找该注解。
+
+它不是让注解文本真的复制到子类源码或 `.class` 中，而是改变 `Class` 的部分注解查询 API 的查找行为。
+
+#### 定义可沿父类链查找的注解
+
+```java
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Inherited;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
+@Inherited
+@Target(ElementType.TYPE)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface Role {
+    String value();
+}
+```
+
+三个元注解的分工：
+
+- `@Target(ElementType.TYPE)`：`@Role` 可以贴在类等类型声明上；
+- `@Retention(RetentionPolicy.RUNTIME)`：运行时反射可以读取 `@Role`；
+- `@Inherited`：查询子类注解时，可以沿父类链寻找 `@Role`。
+
+使用该注解：
+
+```java
+@Role("administrator")
+class BaseController {
+}
+
+class UserController extends BaseController {
+}
+```
+
+`UserController` 自己没有直接写 `@Role`，但可以通过支持继承查找的 API 得到父类上的注解：
+
+```java
+Role role = UserController.class.getAnnotation(Role.class);
+System.out.println(role.value());   // administrator
+
+boolean present = UserController.class.isAnnotationPresent(Role.class);
+System.out.println(present);        // true
+```
+
+#### `getAnnotation` 与 `getDeclaredAnnotation` 的区别
+
+`Class` 提供了两组容易混淆的方法：
+
+```java
+UserController.class.getAnnotation(Role.class);
+UserController.class.getDeclaredAnnotation(Role.class);
+```
+
+它们的区别与此前学过的 `getMethod` / `getDeclaredMethod` 有相似之处：
+
+| 方法 | 查找范围 |
+|------|----------|
+| `getAnnotation(Role.class)` | 先看当前类；若该注解带 `@Inherited`，还会沿父类链查找 |
+| `isAnnotationPresent(Role.class)` | 按与 `getAnnotation` 相同的可见规则判断是否存在 |
+| `getDeclaredAnnotation(Role.class)` | 只看当前类是否直接声明，不查父类 |
+
+因此：
+
+```java
+System.out.println(
+    UserController.class.getAnnotation(Role.class)
+);   // 父类上的 @Role 对子类可见，非 null
+
+System.out.println(
+    UserController.class.getDeclaredAnnotation(Role.class)
+);   // 子类没有直接声明，null
+```
+
+这里的“继承”是**查询可见性**，不是源码复制：
+
+- `UserController` 源码中仍然没有 `@Role`；
+- `getDeclaredAnnotation` 仍然返回 `null`；
+- `getAnnotation` 根据 `@Inherited` 规则向父类查询。
+
+#### 子类直接声明时会覆盖查询结果
+
+如果子类也显式声明：
+
+```java
+@Role("administrator")
+class BaseController {
+}
+
+@Role("operator")
+class UserController extends BaseController {
+}
+```
+
+查询子类时优先得到子类自己的值：
+
+```java
+Role role = UserController.class.getAnnotation(Role.class);
+System.out.println(role.value());   // operator
+```
+
+只有当前类没有直接声明时，查询才会继续沿父类链寻找。
+
+#### 限制一：只沿类的 `extends` 父类链传播
+
+`@Inherited` 不会让接口上的注解自动传播到实现类：
+
+```java
+@Role("auditable")
+interface Auditable {
+}
+
+class AuditService implements Auditable {
+}
+```
+
+即使 `@Role` 本身带有 `@Inherited`：
+
+```java
+System.out.println(
+    AuditService.class.getAnnotation(Role.class)
+);   // null
+```
+
+原因是 `@Inherited` 的规范只定义了**超类（superclass）链**上的查找，不包含 `implements` 接口关系。
+
+如果框架希望支持接口注解，必须自己编写额外的接口遍历逻辑。某些框架确实会这样做，但那是框架扩展的查找规则，不是 Java `@Inherited` 自动提供的行为。
+
+#### 限制二：不让方法注解或字段注解自动继承
+
+`@Inherited` 只影响**类声明上的注解**。它不会使父类方法上的注解自动出现在子类重写方法上：
+
+```java
+@Target(ElementType.METHOD)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface Audited {
+}
+
+class ParentService {
+    @Audited
+    public void save() {
+    }
+}
+
+class ChildService extends ParentService {
+    @Override
+    public void save() {
+    }
+}
+```
+
+对子类自己声明的 `save()` 查询：
+
+```java
+Method method = ChildService.class.getDeclaredMethod("save");
+System.out.println(method.isAnnotationPresent(Audited.class));   // false
+```
+
+即使尝试在 `@Audited` 定义上添加 `@Inherited`，也不会改变这个结果，因为 `@Inherited` 只对类上的注解查找有效。
+
+字段注解同理，不会因为类继承而自动复制到子类字段上。
+
+#### 限制三：运行时反射示例还需要 `RUNTIME`
+
+`@Inherited` 与 `@Retention` 解决不同问题：
+
+- `@Inherited`：查询子类时是否沿父类链寻找；
+- `@Retention(RUNTIME)`：运行时反射是否有机会看到该注解。
+
+如果定义成：
+
+```java
+@Inherited
+@Retention(RetentionPolicy.CLASS)
+public @interface Role {
+}
+```
+
+虽然声明了 `@Inherited`，但普通运行时反射连父类上的 `@Role` 都看不到，自然无法展示继承查询效果。因此，运行时使用的可继承注解通常同时声明 `RUNTIME`。
+
+#### 行为速查
+
+假设 `@Role` 同时使用 `@Inherited`、`@Target(TYPE)` 和 `@Retention(RUNTIME)`：
+
+| 场景 | 子类通过 `getAnnotation` 能否看到 |
+|------|:---:|
+| 父类有 `@Role`，子类没有 | ✅ |
+| 祖父类有 `@Role`，中间父类和子类没有 | ✅，沿超类链查找 |
+| 子类自己也有 `@Role` | ✅，优先返回子类自己的 |
+| 接口有 `@Role`，实现类没有 | ❌ |
+| 父类方法有方法注解，子类重写方法没有 | ❌ |
+| 使用 `getDeclaredAnnotation` 查询子类 | ❌，只看直接声明 |
+
+
+### 2.12 元注解 `@Repeatable`：允许重复使用同类注解
+
+#### 先理解默认规则：同一位置同类注解只能贴一次
+
+Java 默认规定：同一种注解在同一个程序元素上只能出现一次。
+
+```java
+public @interface Tag {
+    String value();
+}
+```
+
+下面的写法默认会编译报错：
+
+```java
+@Tag("database")
+@Tag("important")     // 编译错误
+public class BookRepository {
+}
+```
+
+这条规定并不是故意刁难。用行李箱类比：
+
+- 行李箱（类）上挂标签（注解），“易碎品”一张、“优先处理”一张，每种只挂一张；
+- 查询的人问“这个箱子上的 Tag 是什么”，答案很干脆：`@Tag("database")`，拿去；
+- 若允许挂三张，问题就变成：**你要哪一张？**
+
+老的查询接口 `getAnnotation(Tag.class)` 的返回类型是“一个 Tag 或 null”，天生只设计成查找单个实例；类文件中的注解存储同样按“一种注解一个实例”组织。因此语法层面直接禁止重复。
+
+#### 老办法：手动定义容器注解（Java 8 以前）
+
+要表达多个同类标签，只能定义一个“列表型注解”，手动把多个装进去：
+
+```java
+public @interface Tags {
+    Tag[] value();
+}
+```
+
+```java
+@Tags({
+    @Tag("database"),
+    @Tag("important")
+})
+public class BookRepository {
+}
+```
+
+这种注解称为**容器注解**——装 `Tag` 的箱子。容器必须有 `Tag[] value()` 这样的数组栏位，才装得下多个 `Tag`；就像行程单上必须有多行，才记录得下多段行程。
+
+这种写法能用，但每次都要手动套一层 `@Tags({...})`，比较啰嗦。
+
+#### Java 8 的改进：编译器自动打包
+
+`@Repeatable` 用来声明：某种注解允许在同一个位置重复出现，编译器会自动把多次出现的注解组织进指定的容器注解。
+
+```java
+@Repeatable(Tags.class)
+public @interface Tag {
+    String value();
+}
+```
+
+读法：“`@Tag` 允许重复；重复时，用 `Tags` 这种容器来装。”
+
+使用时直接重复书写：
+
+```java
+@Tag("database")
+@Tag("important")
+public class BookRepository {
+}
+```
+
+编译器打包后的效果，概念上等于：
+
+```java
+@Tags({
+    @Tag("database"),
+    @Tag("important")
+})
+```
+
+（实际 `.class` 文件中保存的是符合注解属性规范的容器数据，不是源码文本。）
+
+#### 第一步：定义重复注解
+
+```java
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Repeatable;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
+@Repeatable(Tags.class)
+@Target(ElementType.TYPE)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface Tag {
+    String value();
+}
+```
+
+逐项理解：
+
+- `@Repeatable(Tags.class)`：声明 `Tag` 可以重复使用，并指定容器注解为 `Tags`；
+- `Tags.class`：`Tags` 这个注解类型对应的 `Class` 对象；
+- `@Target(ElementType.TYPE)`：`Tag` 可以贴在类等类型声明上；
+- `@Retention(RUNTIME)`：运行时可以通过反射读取重复的标签。
+
+#### 第二步：定义容器注解
+
+```java
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+
+@Retention(RetentionPolicy.RUNTIME)
+public @interface Tags {
+    Tag[] value();
+}
+```
+
+容器注解是一个专门装多个 `Tag` 的“文件夹”。它必须满足关键要求：
+
+```java
+Tag[] value();
+```
+
+也就是说：
+
+- 返回类型必须是重复注解类型的数组，即 `Tag[]`；
+- 元素名称必须是 `value`，这样 Java 才能按照重复注解规则放入容器；
+- 容器本身也应保留到 `RUNTIME`，否则运行时反射无法读取它保存的内容；
+- 容器注解通常不需要手动贴在业务类上，它由编译器在处理重复注解时使用。
+
+为了让容器的可使用位置与重复注解一致，可以显式声明：
+
+```java
+@Target(ElementType.TYPE)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface Tags {
+    Tag[] value();
+}
+```
+
+完整定义如下：
+
+```java
+@Repeatable(Tags.class)
+@Target(ElementType.TYPE)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface Tag {
+    String value();
+}
+
+@Target(ElementType.TYPE)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface Tags {
+    Tag[] value();
+}
+```
+
+#### 第三步：重复使用注解
+
+```java
+@Tag("database")
+@Tag("important")
+public class BookRepository {
+}
+```
+
+这表示 `BookRepository` 同时具有两个标签：
+
+```text
+Tag("database")
+Tag("important")
+```
+
+使用者不需要手动写：
+
+```java
+@Tags({
+    @Tag("database"),
+    @Tag("important")
+})
+```
+
+但从编译器和类文件的角度看，重复注解需要有一个容器结构来保存多个 `Tag`。
+
+#### 编译器如何保存重复注解
+
+源码中的简洁写法：
+
+```java
+@Tag("database")
+@Tag("important")
+public class BookRepository {
+}
+```
+
+可以概念化地理解为编译器组织成：
+
+```java
+@Tags({
+    @Tag("database"),
+    @Tag("important")
+})
+```
+
+实际 `.class` 文件保存的是符合注解属性规范的容器注解数据，不是把两段源码原样保存进去。容器的 `value` 数组记录每个 `Tag` 的元素值。
+
+#### 用 `getAnnotationsByType` 读取重复注解
+
+读取重复注解时，推荐使用：
+
+```java
+Tag[] tags =
+        BookRepository.class.getAnnotationsByType(Tag.class);
+
+for (Tag tag : tags) {
+    System.out.println(tag.value());
+}
+```
+
+输出：
+
+```text
+database
+important
+```
+
+`getAnnotationsByType(Tag.class)` 会处理两种情况：
+
+1. 类上直接出现一个 `@Tag`；
+2. 类上出现由编译器组织的 `@Tags` 容器。
+
+调用方不需要自己判断是否存在容器，也不需要手动拆 `Tags.value()`。
+
+#### `getAnnotation` 与 `getAnnotationsByType` 的区别
+
+这两个 API 名称相似，但用途不同：
+
+```java
+BookRepository.class.getAnnotation(Tag.class);
+BookRepository.class.getAnnotationsByType(Tag.class);
+```
+
+| 方法 | 返回值 | 适合场景 |
+|------|--------|----------|
+| `getAnnotation(Tag.class)` | 一个 `Tag` 或 `null` | 查询单个注解；不能用来获取全部重复注解 |
+| `getAnnotationsByType(Tag.class)` | `Tag[]` | 获取一个或全部重复注解 |
+
+对于重复注解，使用 `getAnnotation(Tag.class)` 不能代替 `getAnnotationsByType(Tag.class)`。
+
+也可以直接读取容器：
+
+```java
+Tags container =
+        BookRepository.class.getAnnotation(Tags.class);
+
+Tag[] tags = container.value();
+```
+
+但这种方式暴露了容器细节，而且当源码中只写一个 `@Tag` 时，读取行为还需要额外考虑。因此业务代码通常优先使用：
+
+```java
+getAnnotationsByType(Tag.class)
+```
+
+#### 一个完整可运行示例
+
+```java
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Repeatable;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
+public class RepeatableDemo {
+
+    @Repeatable(Permissions.class)
+    @Target(ElementType.TYPE)
+    @Retention(RetentionPolicy.RUNTIME)
+    @interface Permission {
+        String value();
+    }
+
+    @Target(ElementType.TYPE)
+    @Retention(RetentionPolicy.RUNTIME)
+    @interface Permissions {
+        Permission[] value();
+    }
+
+    @Permission("read")
+    @Permission("write")
+    static class DocumentService {
+    }
+
+    public static void main(String[] args) {
+        Permission[] permissions =
+                DocumentService.class
+                        .getAnnotationsByType(Permission.class);
+
+        for (Permission permission : permissions) {
+            System.out.println(permission.value());
+        }
+    }
+}
+```
+
+输出：
+
+```text
+read
+write
+```
+
+#### `@Repeatable` 的限制与注意事项
+
+1. **重复注解和容器注解必须匹配**：`@Repeatable(Permissions.class)` 指定的容器必须拥有 `Permission[] value()` 元素。
+2. **容器注解的保留策略不能短于重复注解**：`@Repeatable` 要求容器的 `@Retention` **至少与重复注解一样长**，否则**编译期直接报错**（不是运行时返回空数组）：
+
+   ```text
+   error: retention of containing annotation interface (TagsClass) is shorter than
+          the retention of repeatable annotation interface (TagR)
+   ```
+
+   为什么要在编译期拦？因为"标签声称活到运行时、装它的盒子却在编译后就消失"本身自相矛盾。三种组合的实测结果（JDK 24）：
+
+   | 重复注解 `Tag` | 容器 `Tags` | 结果 |
+   |---|---|---|
+   | `RUNTIME` | `CLASS` / `SOURCE` | ❌ **编译失败**（容器保留期短于重复注解） |
+   | `CLASS` | `CLASS` | ✅ 编译通过；但运行时 `getAnnotationsByType(Tag.class)` 返回**长度 0 的数组**，`getAnnotation(Tags.class)` 返回 `null` |
+   | `RUNTIME` | `RUNTIME` | ✅ 编译通过，且运行时能读到重复注解 |
+
+   所以要运行时读到，**两个都必须标 `RUNTIME`**；只标 `CLASS` 时编译能过，但运行时一无所获。可以记成：**先过编译关（容器不能比标签短），再过运行时关（两个都要 `RUNTIME`）**。
+3. **使用位置要一致**：重复注解允许贴在方法上时，容器注解也应允许贴在方法上；否则编译器无法合法组织容器。
+4. **不能同时混用容易冲突的写法**：同一位置直接重复 `@Permission` 时，不应再手动额外声明一个保存相同信息的 `@Permissions`，否则会产生重复或歧义。
+5. **重复不是数组参数的替代品**：如果数据天然属于一个整体列表，使用一个带数组元素的注解可能更清晰；只有多个独立标签需要分别表达时，才适合 `@Repeatable`。
+
+#### 与普通数组元素的选择
+
+下面两种设计都可以表达多个值：
+
+```java
+// 一个注解，内部携带数组
+@Roles({"admin", "auditor"})
+
+// 同一种注解重复出现
+@Role("admin")
+@Role("auditor")
+```
+
+选择建议：
+
+- 这些值共同组成一组配置，使用数组元素；
+- 每个标签都需要单独表达、单独扩展，使用 `@Repeatable`。
+
+> `@Repeatable` 解决的是“同一种注解能否在同一位置出现多次”，容器注解解决的是“这些重复实例如何在类文件中组织和保存”，`getAnnotationsByType` 解决的是“调用方如何统一读取它们”。
 
 ---
 
 ## 3. 反射 + 注解：手写迷你 IoC 容器
 
-本章将在介绍完注解的组成、默认值、其他常用元注解和运行时读取方式后，通过完整示例模拟 IoC 容器的核心流程。
+本章用前两章的知识——反射（`Class.forName`、`getDeclaredConstructor`、`getDeclaredFields`、`field.set`）和注解（自定义注解、`RUNTIME` 保留、`isAnnotationPresent`）——写一个几十行的迷你容器，模拟 Spring IoC 的核心流程。理解了这个容器，Spring 启动时“扫描、创建、注入”的日志就不再是黑盒。
+
+### 3.1 先弄懂两个词：IoC 与 DI
+
+**传统方式：每个类自己 new 依赖**
+
+```java
+public class OrderService {
+    private UserService userService = new UserService();   // 自己创建、自己组装
+}
+```
+
+问题：
+
+- `OrderService` 把“用哪个 `UserService`”写死了，想换实现（如带缓存的版本）必须改源码；
+- 依赖关系散落在各个类内部，没有统一的地方看到全貌。
+
+**IoC：把创建对象的控制权交出去**
+
+IoC = Inversion of Control，控制反转：
+
+- “控制” = 创建对象、组装依赖的权力；
+- “反转” = 这份权力从“各个类自己的 `new`”反转到“一个统一的容器”手里。
+
+类比：传统方式像家家户户自己买菜做饭洗碗（每个类自己 new）；IoC 像食堂——平台统一备菜、烹饪、按需配餐。各个类只需要**声明需要什么**，不需要**自己制造**。
+
+**容器：本质就是一个大 Map**
+
+```text
+key: 类名          value: 容器创建的对象
+"UserService"   →  UserService 实例
+"OrderService"  →  OrderService 实例
+```
+
+容器里管理的对象，在 Spring 术语里叫 **bean**。
+
+**DI：依赖注入，IoC 的实现手段**
+
+DI = Dependency Injection。容器检查对象的字段，发现“这个字段声明了需要某个依赖”，就自动把 Map 里对应的对象**塞进去**：
+
+```java
+public class OrderService {
+    @Inject                              // 声明：我需要一个 UserService
+    private UserService userService;     // 不写 new，容器负责填
+}
+```
+
+一句话区分：**IoC 是思想（控制权交出去），DI 是手段（把依赖注入字段）**。
+
+### 3.2 迷你容器的蓝图
+
+| 步骤 | 动作 | 用到的技术 |
+|------|------|------------|
+| 1 | 拿到一批类名（模拟包扫描） | —— |
+| 2 | 类上有 `@Component` → 创建对象放进 Map | `Class.forName` + `isAnnotationPresent` + `newInstance` |
+| 3 | 遍历容器里每个对象的每个字段 | `getDeclaredFields` |
+| 4 | 字段上有 `@Inject` → 从 Map 按类型找依赖 → 塞进字段 | `field.isAnnotationPresent` + `field.set` |
+| 5 | 对外提供 `getBean(名字)` 取对象 | `Map.get` |
+
+> 真正的 Spring 会递归扫描 jar 和目录、处理构造器参数、循环依赖、代理等，复杂得多；但核心骨架就是这 5 步。这里的第 1 步直接传入类名列表，把精力留给反射和注解。
+
+### 3.3 第一步：定义两个注解
+
+**`@Component`：贴在类上，声明“请容器管理我”**
+
+```java
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
+@Target(ElementType.TYPE)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface Component {
+}
+```
+
+**`@Inject`：贴在字段上，声明“请给我塞一个依赖”**
+
+```java
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
+@Target(ElementType.FIELD)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface Inject {
+}
+```
+
+说明：
+
+- 两个注解都没有元素——它们只表达“有/没有”这个信号，不需要携带数据；
+- 这是自定义的迷你版，与 Spring 的 `@Component` / `@Autowired` 一一对应；
+- `@Target` 不同是因为职责不同：`@Component` 描述“类要被管理”，贴类上；`@Inject` 描述“字段要被填充”，贴字段上；
+- 两者都必须 `RUNTIME`：容器在**程序运行时**通过反射读注解，`SOURCE`/`CLASS` 都读不到。
+
+> **静默失败陷阱**：如果这两个注解误写成 `SOURCE` 或 `CLASS`，程序不会报“注解找不到”的错——容器运行时 `isAnnotationPresent(...)` 只是返回 `false`，类被静默跳过，直到 `getBean` 返回 `null`、使用处抛 NPE 才暴露。注解保留策略写错导致的都是这种“无报错失效”，排查时优先检查 `@Retention`。
+
+### 3.4 第二步：编写两个业务类
+
+被依赖的一方：
+
+```java
+@Component
+public class UserService {
+    public void register(String name) {
+        System.out.println("注册用户：" + name);
+    }
+}
+```
+
+依赖别人的一方：
+
+```java
+@Component
+public class OrderService {
+    @Inject
+    private UserService userService;   // 注意：没有 = new UserService()
+
+    public void createOrder(String name) {
+        userService.register(name);
+        System.out.println("为 " + name + " 创建订单");
+    }
+}
+```
+
+四个关键点：
+
+1. **字段只有声明，没有 `new`**——创建权完全交给容器，“控制反转”落到代码上就是这个样子；
+2. **业务类不知道容器的存在**——`UserService` 里没有任何容器相关代码，它只是贴了标签；
+3. **两个类都没写构造方法**——编译器赠送无参构造，容器反射调用无参构造才能成功（呼应 OOP 章：一旦写了带参构造，赠送立即消失，框架创建对象就会抛 `NoSuchMethodException`）；
+4. **字段是 `private`**——容器注入时要靠 `field.setAccessible(true)` 绕过访问检查（呼应反射章的“撬锁”）。
+
+> **延伸**：如果类只写了带参构造，上面的迷你容器无能为力（它只会调无参构造）。真 Spring 支持**构造器注入**——由容器调用带参构造并把参数从容器中配好；Spring 4.3 起若类只有一个构造器，连注解都不用加。另外，构造器上贴注解需要 `@Target` 包含 `ElementType.CONSTRUCTOR`，本例的 `@Inject` 只授权了 `FIELD`，贴上去会直接编译报错。
+
+### 3.5 第三步：容器本体
+
+```java
+import java.lang.reflect.Field;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class MiniIoC {
+
+    private final Map<String, Object> beans = new HashMap<>();
+
+    public void init(List<String> classNames) throws Exception {
+        createBeans(classNames);
+        injectDependencies();
+    }
+
+    public Object getBean(String className) {
+        return beans.get(className);
+    }
+
+    private void createBeans(List<String> classNames) throws Exception {
+        for (String className : classNames) {
+            // 拿字符串找类（模拟包扫描的产物）
+            Class<?> clazz = Class.forName(className);
+
+            // 没有 @Component 标签的类，容器不管
+            if (!clazz.isAnnotationPresent(Component.class)) {
+                continue;
+            }
+
+            // 反射调无参构造创建对象
+            Object bean = clazz.getDeclaredConstructor().newInstance();
+
+            // 放进 Map：key = 类名，value = 对象
+            beans.put(className, bean);
+            System.out.println("[容器] 创建 bean：" + className);
+        }
+    }
+
+    private void injectDependencies() throws Exception {
+        for (Object bean : beans.values()) {
+            for (Field field : bean.getClass().getDeclaredFields()) {
+
+                // 字段上没有 @Inject 就跳过
+                if (!field.isAnnotationPresent(Inject.class)) {
+                    continue;
+                }
+
+                // 撬锁：private 字段也能写
+                field.setAccessible(true);
+
+                // 按字段类型找依赖：
+                // field.getType() → UserService.class
+                // .getName()      → "UserService"，正好是 Map 的 key
+                Object dependency = beans.get(field.getType().getName());
+
+                // 把依赖塞进字段
+                field.set(bean, dependency);
+                System.out.println("[容器] 注入："
+                        + bean.getClass().getSimpleName()
+                        + "." + field.getName());
+            }
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+        MiniIoC container = new MiniIoC();
+        container.init(List.of("UserService", "OrderService"));
+
+        OrderService orderService =
+                (OrderService) container.getBean("OrderService");
+        orderService.createOrder("张三");
+    }
+}
+```
+
+逐块解读：
+
+**骨架**：`Map<String, Object> beans` 就是“容器 = 大 Map”本体。value 是 `Object`，因为容器编译期不知道会装什么类。`throws Exception` 统一抛出反射 API 的受检异常。
+
+**创建**：`Class.forName`（字符串找类）→ `isAnnotationPresent`（读标签）→ `getDeclaredConstructor().newInstance()`（调无参构造造对象）→ `Map.put`。
+
+**注入**：两层循环遍历“容器里每个对象的每个字段”，只处理贴了 `@Inject` 的字段。两个关键 API：
+
+| API | 作用 | 为什么用它 |
+|-----|------|------------|
+| `bean.getClass()` | 从对象反推它的 Class | 遍历时变量是 `Object`，编译期不知道具体类型 |
+| `field.getType().getName()` | 字段声明类型的类名字符串 | 恰好等于 Map 的 key，实现“按类型找依赖” |
+
+**启动**：`List.of(...)` 模拟包扫描产物；`(OrderService)` 强转是因为 `getBean` 返回 `Object`。
+
+运行输出：
+
+```text
+[容器] 创建 bean：UserService
+[容器] 创建 bean：OrderService
+[容器] 注入：OrderService.userService
+注册用户：张三
+为 张三 创建订单
+```
+
+第三行是关键：`OrderService` 源码里一个 `new` 都没有，`userService` 字段却有值了——这就是依赖注入的效果。
+
+### 3.6 三个容易想错的点
+
+**① 找不到依赖不抛异常，而是注入 null。**
+`@Inject private String config;`——`field.getType().getName()` 得到 `"java.lang.String"`，`beans.get(...)` 查不到返回 `null`（`Map.get` 查不到 key 返回 null，不抛异常），`field.set(bean, null)` 也合法。字段悄悄变成 null，直到使用处才 NPE。注解驱动框架的失败大多是这种**静默失效**，排查时先查标签是否被正确读取、类型是否真的在容器里。
+
+**② 注入循环为什么必须用 `bean.getClass()`。**
+循环变量是 `Object bean`，容器编译期不知道遍历到的是哪个类（反射的核心前提）。写死 `OrderService.class` 只对一个 bean 有效，`bean.getClass()` 让同一段代码适用于任意 bean——"运行时从对象反推类型"存在的意义。真 Spring 中还有进阶理由：AOP 会用代理对象替换原对象，运行期实际类型可能与声明类型不一致。
+
+**③ 为什么"先创建所有 bean，再统一注入"。**
+单阶段（创建一个立刻注入一个）会产生**顺序依赖**：若类名列表是 `List.of("OrderService", "UserService")`，创建 `OrderService` 时 `UserService` 还不在 Map 里，注入 null。两阶段等于"先备好全部菜，再统一开饭"，类名顺序无关。
+副产品：两阶段下**循环依赖天然可解**——A、B 先都创建，再互相注入。真 Spring 用构造器注入时循环依赖会直接抛 `BeanCurrentlyInCreationException`（不死锁、启动即报错），这是面试高频题。
+
+### 3.7 bean 是实例引用，不是类模板副本
+
+#### 先区分三个概念
+
+在容器模型中，下面三者不是同一个东西：
+
+| 概念 | 含义 |
+|------|------|
+| `Class` 对象 | 类的运行时说明信息，记录类名、字段、方法、构造器等 |
+| bean 实例 | 通过构造器真正创建出来的对象，位于堆中 |
+| 引用 | 指向 bean 实例的变量，可以理解为对象的“遥控器” |
+
+`Class<?> clazz` 只是“说明书”，不是一份待复制的对象模板：
+
+```java
+Class<?> clazz = Class.forName("OrderService");
+Object bean = clazz.getDeclaredConstructor().newInstance();
+```
+
+第一行得到类的描述信息；第二行根据描述信息调用构造器，创建一个真正的对象。
+
+可以类比为：
+
+- `Class` 对象 = 汽车的设计图或使用说明书；
+- `newInstance()` = 按设计图制造一辆真实汽车；
+- bean = 制造出来的那辆汽车；
+- 引用 = 指向这辆汽车的遥控器。
+
+设计图本身不会被“交给调用者”，也不会因为调用者拿走汽车就被修改。
+
+#### Map 中保存的是什么
+
+迷你容器的核心字段是：
+
+```java
+private final Map<String, Object> beans = new HashMap<>();
+```
+
+调用：
+
+```java
+beans.put("OrderService", bean);
+```
+
+时，Map 保存的是变量 `bean` 中的**对象引用**，不是对象的完整副本，也不是 `Class` 模板。
+
+Java 中的引用可以类比为对象的“遥控器”或“地址凭证”，但它不是可以由 Java 代码直接读写的裸内存地址数字。Java 语言通常只允许通过引用访问对象，不提供像 C/C++ 指针那样直接进行地址运算的操作。
+
+```text
+Map
+"OrderService" ─────┐
+                    │ 引用
+                    ▼
+              堆中的 OrderService 对象
+```
+
+`getBean` 的实现：
+
+```java
+public Object getBean(String className) {
+    return beans.get(className);
+}
+```
+
+返回的仍然是同一个引用。调用方只是多获得了一个指向该对象的变量：
+
+```java
+OrderService a = (OrderService) container.getBean("OrderService");
+OrderService b = (OrderService) container.getBean("OrderService");
+
+System.out.println(a == b);   // true
+```
+
+`==` 比较的是两个引用是否指向同一个对象。输出 `true` 说明没有发生复制：`a`、`b` 和容器中的 value 指向同一个堆对象。
+
+如果通过 `a` 修改对象状态，`b` 也能观察到修改：
+
+```java
+class Counter {
+    int value;
+}
+
+Counter a = new Counter();
+Counter b = a;
+a.value = 10;
+
+System.out.println(b.value);   // 10
+```
+
+原因是 `a` 和 `b` 不是两份 `Counter`，而是同一个对象的两个引用。修改发生在堆中的对象上，所有指向它的引用看到的都是同一份状态。
+
+#### Spring 默认的 singleton bean
+
+Spring 默认的 `singleton` 不是“整个 JVM 中这个类永远只能有一个对象”，而是：
+
+> **在同一个 IoC 容器中，一个 bean 定义默认对应一个 bean 实例。**
+
+因此：
+
+- 同一个容器多次获取同一个 bean：通常得到同一个实例；
+- 不同的 IoC 容器：可以各自创建一份实例；
+- 修改 bean 的状态：同一容器中所有持有该 bean 引用的代码都可能观察到变化。
+
+当前 `MiniIoC` 通过 `init` 创建对象并放入 Map，随后 `getBean` 反复返回 Map 中的引用，因此表现出“每个类在当前容器中一个实例”的单例效果。
+
+#### 与 prototype 的区别
+
+如果需求是每次获取都创建新对象，则属于 `prototype` 思路：
+
+```java
+public Object getPrototypeBean(String className) throws Exception {
+    Class<?> clazz = Class.forName(className);
+    return clazz.getDeclaredConstructor().newInstance();
+}
+```
+
+每调用一次，就重新执行一次构造器：
+
+```java
+OrderService a = (OrderService) getPrototypeBean("OrderService");
+OrderService b = (OrderService) getPrototypeBean("OrderService");
+
+System.out.println(a == b);   // false
+```
+
+对比：
+
+| 作用域 | 创建时机 | 多次获取的结果 |
+|--------|----------|----------------|
+| singleton | 容器创建或首次需要时创建一次 | 同一个实例引用 |
+| prototype | 每次获取时创建 | 不同实例 |
+
+实际 Spring 中还存在 request、session、application 等 Web 作用域；它们本质上是在回答“对象应该在多大的生命周期范围内复用”。
+
+#### 当前迷你容器的边界
+
+当前实现并没有完整实现 Spring 的所有 bean 作用域，只是因为：
+
+1. `createBeans` 在初始化阶段为每个类创建一次对象；
+2. 对象被放入 `beans` Map；
+3. `getBean` 只返回 Map 中已有的引用；
+4. 当前实现没有按作用域配置、懒加载、销毁回调、线程安全管理等完整生命周期功能。
+
+此外，当前实现**不是“调用 `init` 永远只创建一次”**：如果再次调用 `init`，`createBeans` 会重新调用构造器，创建新的对象，并用新引用覆盖 Map 中同名 key 的旧引用。
+
+---
+
+### 3.8 实际运行
+
+以上代码已落盘到本目录 `反射练习/` 下（共 6 个源文件：5 个容器本体 + 1 个单例验证），在 Windows 上编译运行的命令：
+
+```powershell
+Set-Location 反射练习
+javac -encoding UTF-8 Component.java Inject.java UserService.java OrderService.java MiniIoC.java SingletonTest.java
+java MiniIoC
+java SingletonTest   # 输出末尾为 true，验证两次 getBean 拿到同一对象
+```
+
+实测输出（与预期一致）：
+
+```text
+[容器] 创建 bean：UserService
+[容器] 创建 bean：OrderService
+[容器] 注入：OrderService.userService
+注册用户：张三
+为 张三 创建订单
+```
+
+> **中文 Windows 编码坑**：源文件按 UTF-8 编译后，`System.out.println` 输出的中文在中文 Windows 控制台默认按 GBK 解释，可能出现乱码（IDEA 终端统一 UTF-8 后无此问题）。用 `java MiniIoC > out.txt` 重定向后按 GBK 打开即可看到正确内容。程序逻辑不受影响。

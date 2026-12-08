@@ -1,0 +1,32 @@
+# ============================================================
+# Git 行尾与二进制属性规范（保护跨平台编译与算法评测数据）
+# ============================================================
+
+# 默认由 Git 自动识别文本文件并在提交时归一化为 LF
+* text=auto
+
+# 算法竞赛评测数据与脚本必须严格保持 LF（防止 Windows CRLF 导致 Linux 评测机读入失败）
+*.in       text eol=lf
+*.out      text eol=lf
+*.ans      text eol=lf
+*.expected text eol=lf
+*.actual   text eol=lf
+*.stderr   text eol=lf
+*.sh       text eol=lf
+
+# Windows 批处理与 VS 工程文件保持 CRLF
+*.bat      text eol=crlf
+*.cmd      text eol=crlf
+*.sln      text eol=crlf
+*.vcxproj  text eol=crlf
+
+# 明确声明二进制文件，禁止任何行尾转换或文本 diff
+*.zip      binary
+*.pdf      binary
+*.png      binary
+*.jpg      binary
+*.jpeg     binary
+*.gif      binary
+*.doc      binary
+*.docx     binary
+*.exe      binary

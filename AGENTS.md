@@ -37,8 +37,8 @@
 ├── java/                     # 早期 Java 课程学习（黑马程序员按知识点分目录、java喵 day01~19）
 ├── c/                        # C 语言入门（01-输入输出与变量、02-数学运算）
 ├── python/                   # Python 与爬虫/XPath 学习笔记
-├── 操作系统/ · 计算机网络/ · mysql/ · linux/ · docker/ · git/ · markdown/ · claude/
-├── 0.计划/ · 0.模板/ · 0.日记/ · 0.项目/   # 学习路线、题解/日记模板与日常记录
+├── 操作系统/ · 计算机网络/ · mysql/ · linux/ · git/ · markdown/ · claude/
+├── 0.计划/ · 0.模板/ · 0.日记/               # 学习路线、题解/日记模板与日常记录
 ├── .private/                 # 个人隐私与非公开资料（已在 .gitignore 忽略，绝不提交或外传）
 ├── AGENTS.md · CLAUDE.md · README.md
 ```

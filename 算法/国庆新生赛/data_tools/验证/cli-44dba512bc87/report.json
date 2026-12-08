@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "reproducible_all_files": true,
+  "independent_problem_seeds": true,
+  "no_overwrite": true,
+  "invalid_args_no_side_effect": true,
+  "utf8_no_bom_lf": true
+}

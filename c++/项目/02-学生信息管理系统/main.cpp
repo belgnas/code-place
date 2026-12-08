@@ -23,6 +23,8 @@
 #include<vector>
 #include<memory>
 #include<algorithm>
+#include<numeric>
+#include<limits>
 #include<iomanip>
 
 #include"Person.h"

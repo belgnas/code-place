@@ -1,0 +1,106 @@
+<!-- 本文件由 生成录题HTML.py 自动生成；要改题面请改 md 后重新运行 -->
+<!-- 标题（填到“标题”输入框）：大肥鱼公司的物流降本 -->
+
+<!-- ================= 字段：题目描述 ================= -->
+<div>
+在某地区有 <img src="https://www.nowcoder.com/equation?tex=n" alt="n" /> 个城市，城市之间由 <img src="https://www.nowcoder.com/equation?tex=m" alt="m" /> 条双向公路连接。第 <img src="https://www.nowcoder.com/equation?tex=i" alt="i" /> 条公路连接城市 <img src="https://www.nowcoder.com/equation?tex=x_i" alt="x_i" /> 和 <img src="https://www.nowcoder.com/equation?tex=y_i" alt="y_i" />，正常通行需要支付过路费 <img src="https://www.nowcoder.com/equation?tex=w_i" alt="w_i" />。图中没有自环或重边，初始通行费均为正整数。
+</div>
+<br />
+<div>
+<strong>大肥鱼物流有限公司</strong>收到了 <img src="https://www.nowcoder.com/equation?tex=k" alt="k" /> 个运输订单，第 <img src="https://www.nowcoder.com/equation?tex=i" alt="i" /> 个订单需要把货物从城市 <img src="https://www.nowcoder.com/equation?tex=a_i" alt="a_i" /> 运到城市 <img src="https://www.nowcoder.com/equation?tex=b_i" alt="b_i" />。对于每个订单，公司会选择过路费总和最小的一条路线，该订单的成本就是这条最低费用路线的总过路费。
+</div>
+<br />
+<div>
+现在政府推出“物流降本”政策：<strong>至多选择一条公路进行补贴，使这条公路的过路费降为 <img src="https://www.nowcoder.com/equation?tex=0" alt="0" /></strong>。该补贴对所有订单同时生效，所有订单都必须使用同一张补贴后的公路网，不能为每个订单单独选择免费路段。也可以不补贴任何公路。
+</div>
+<br />
+<div>
+求补贴后所有订单成本之和的最小值：
+</div>
+<br />
+<div>
+<img src="https://www.nowcoder.com/equation?tex=%5Cmin%5Csum_%7Bi%3D1%7D%5E%7Bk%7Dd(a_i%2Cb_i)%2C" alt="\min\sum_{i=1}^{k}d(a_i,b_i)," />
+</div>
+<br />
+<div>
+其中 <img src="https://www.nowcoder.com/equation?tex=d" alt="d" /> 为补贴后公路网中的最短路径费用。
+</div>
+<br />
+<div>
+允许 <img src="https://www.nowcoder.com/equation?tex=a_i%3Db_i" alt="a_i=b_i" />，也允许重复订单；每个订单分别计入总和。
+</div>
+
+<!-- ================= 字段：输入描述 ================= -->
+<div>
+第一行输入三个整数 <img src="https://www.nowcoder.com/equation?tex=n%2Cm%2Ck" alt="n,m,k" />。
+</div>
+<br />
+<div>
+接下来 <img src="https://www.nowcoder.com/equation?tex=m" alt="m" /> 行，每行输入三个整数 <img src="https://www.nowcoder.com/equation?tex=x_i%2Cy_i%2Cw_i" alt="x_i,y_i,w_i" />，描述一条无向公路。
+</div>
+<br />
+<div>
+接下来 <img src="https://www.nowcoder.com/equation?tex=k" alt="k" /> 行，每行输入两个整数 <img src="https://www.nowcoder.com/equation?tex=a_i%2Cb_i" alt="a_i,b_i" />，描述一个运输订单。
+</div>
+
+<!-- ================= 字段：输出描述 ================= -->
+<div>
+输出一个整数，表示补贴后所有订单成本之和的最小值。
+</div>
+
+<!-- ================= 字段：补充说明 ================= -->
+<ul>
+	<li><img src="https://www.nowcoder.com/equation?tex=2%5Cle%20n%5Cle%201000" alt="2\le n\le 1000" />；</li>
+	<li><img src="https://www.nowcoder.com/equation?tex=n-1%5Cle%20m%5Cle%20%5Cmin%5Cleft(1000%2C%5Cfrac%7Bn(n-1)%7D%7B2%7D%5Cright)" alt="n-1\le m\le \min\left(1000,\frac{n(n-1)}{2}\right)" />；</li>
+	<li><img src="https://www.nowcoder.com/equation?tex=1%5Cle%20k%5Cle%201000" alt="1\le k\le 1000" />；</li>
+	<li><img src="https://www.nowcoder.com/equation?tex=1%5Cle%20x_i%2Cy_i%2Ca_i%2Cb_i%5Cle%20n" alt="1\le x_i,y_i,a_i,b_i\le n" />，<img src="https://www.nowcoder.com/equation?tex=x_i%5Cne%20y_i" alt="x_i\ne y_i" />；</li>
+	<li><img src="https://www.nowcoder.com/equation?tex=1%5Cle%20w_i%5Cle%201000" alt="1\le w_i\le 1000" />。</li>
+</ul>
+<br />
+<div>
+保证公路网连通，且任意一对城市之间至多有一条公路。
+</div>
+<br />
+<ul>
+	<li><img src="https://www.nowcoder.com/equation?tex=a_i%3Db_i" alt="a_i=b_i" /> 表示同城运输，费用为 <img src="https://www.nowcoder.com/equation?tex=0" alt="0" />。</li>
+	<li>重复订单分别计入总成本。</li>
+	<li>“至多一条”表示也可以不补贴任何公路。</li>
+	<li>所有订单共用同一次补贴后的公路网。</li>
+</ul>
+<br />
+<div>
+样例 <img src="https://www.nowcoder.com/equation?tex=1" alt="1" /> 中，补贴公路 <img src="https://www.nowcoder.com/equation?tex=(2%2C4)" alt="(2,4)" /> 后，两个订单的最低费用分别为 <img src="https://www.nowcoder.com/equation?tex=13" alt="13" /> 和 <img src="https://www.nowcoder.com/equation?tex=9" alt="9" />，总成本为 <img src="https://www.nowcoder.com/equation?tex=22" alt="22" />。补贴公路 <img src="https://www.nowcoder.com/equation?tex=(4%2C6)" alt="(4,6)" /> 也可以得到相同的最小总成本。
+</div>
+<br />
+<div>
+样例 <img src="https://www.nowcoder.com/equation?tex=2" alt="2" /> 中，补贴公路 <img src="https://www.nowcoder.com/equation?tex=(3%2C4)" alt="(3,4)" /> 后，四个订单的最低费用依次为 <img src="https://www.nowcoder.com/equation?tex=5" alt="5" />、<img src="https://www.nowcoder.com/equation?tex=3" alt="3" />、<img src="https://www.nowcoder.com/equation?tex=0" alt="0" />、<img src="https://www.nowcoder.com/equation?tex=5" alt="5" />，总成本为 <img src="https://www.nowcoder.com/equation?tex=13" alt="13" />。其中，同城运输费用为 <img src="https://www.nowcoder.com/equation?tex=0" alt="0" />，两个相同的运输订单仍分别计入总成本。
+</div>
+
+<!-- ================= 样例：下面是纯文本，请粘到“样例输入/输出”框 =================
+样例 1 输入
+6 5 2
+1 2 5
+2 3 7
+2 4 4
+4 5 2
+4 6 8
+1 6
+5 3
+样例 1 输出
+22
+
+样例 2 输入
+5 5 4
+1 2 5
+2 3 4
+1 4 3
+4 3 7
+3 5 2
+1 5
+1 3
+3 3
+1 5
+样例 2 输出
+13
+
+-->

@@ -1,0 +1,176 @@
+{
+  "problem": "PREFIX",
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "seed": 20261001,
+  "full20_generate_seconds": 1.707209,
+  "full20_resolve_seconds": 1.537037,
+  "process_peak_working_set_MiB": 86.35,
+  "cases": [
+    {
+      "index": 1,
+      "label": "sample-1",
+      "n": 4,
+      "total_length": 10,
+      "solve_seconds": 2.2e-05,
+      "validate_seconds": 1.8e-05
+    },
+    {
+      "index": 2,
+      "label": "sample-2",
+      "n": 8,
+      "total_length": 14,
+      "solve_seconds": 1.9e-05,
+      "validate_seconds": 1.6e-05
+    },
+    {
+      "index": 3,
+      "label": "singleton",
+      "n": 1,
+      "total_length": 1,
+      "solve_seconds": 7e-06,
+      "validate_seconds": 4e-06
+    },
+    {
+      "index": 4,
+      "label": "identical",
+      "n": 32,
+      "total_length": 288,
+      "solve_seconds": 0.000141,
+      "validate_seconds": 1.5e-05
+    },
+    {
+      "index": 5,
+      "label": "descending-prefix-chain",
+      "n": 40,
+      "total_length": 820,
+      "solve_seconds": 0.000373,
+      "validate_seconds": 2.2e-05
+    },
+    {
+      "index": 6,
+      "label": "long-common-prefix",
+      "n": 80,
+      "total_length": 80392,
+      "solve_seconds": 0.03826,
+      "validate_seconds": 0.00044
+    },
+    {
+      "index": 7,
+      "label": "different-first-letters",
+      "n": 208,
+      "total_length": 208,
+      "solve_seconds": 0.00022,
+      "validate_seconds": 7.7e-05
+    },
+    {
+      "index": 8,
+      "label": "repeated-branches",
+      "n": 105,
+      "total_length": 255,
+      "solve_seconds": 0.000161,
+      "validate_seconds": 4e-05
+    },
+    {
+      "index": 9,
+      "label": "max-depth-thresholds",
+      "n": 7,
+      "total_length": 313,
+      "solve_seconds": 0.000161,
+      "validate_seconds": 8e-06
+    },
+    {
+      "index": 10,
+      "label": "shuffled-prefix-chain",
+      "n": 100,
+      "total_length": 10100,
+      "solve_seconds": 0.004266,
+      "validate_seconds": 9.1e-05
+    },
+    {
+      "index": 11,
+      "label": "max-n-short-strings",
+      "n": 500000,
+      "total_length": 500000,
+      "solve_seconds": 0.493475,
+      "validate_seconds": 0.159111
+    },
+    {
+      "index": 12,
+      "label": "max-single-length",
+      "n": 1,
+      "total_length": 500000,
+      "solve_seconds": 0.360955,
+      "validate_seconds": 0.002035
+    },
+    {
+      "index": 13,
+      "label": "max-shared-depth",
+      "n": 2,
+      "total_length": 500000,
+      "solve_seconds": 0.29873,
+      "validate_seconds": 0.002128
+    },
+    {
+      "index": 14,
+      "label": "wide-trie-total-limit",
+      "n": 5000,
+      "total_length": 500000,
+      "solve_seconds": 0.295918,
+      "validate_seconds": 0.004019
+    },
+    {
+      "index": 15,
+      "label": "random-1",
+      "n": 462,
+      "total_length": 20639,
+      "solve_seconds": 0.009206,
+      "validate_seconds": 0.000275
+    },
+    {
+      "index": 16,
+      "label": "random-2",
+      "n": 381,
+      "total_length": 16081,
+      "solve_seconds": 0.006974,
+      "validate_seconds": 0.000232
+    },
+    {
+      "index": 17,
+      "label": "random-3",
+      "n": 416,
+      "total_length": 18495,
+      "solve_seconds": 0.00769,
+      "validate_seconds": 0.000228
+    },
+    {
+      "index": 18,
+      "label": "random-4",
+      "n": 371,
+      "total_length": 17296,
+      "solve_seconds": 0.006923,
+      "validate_seconds": 0.000203
+    },
+    {
+      "index": 19,
+      "label": "random-5",
+      "n": 216,
+      "total_length": 10437,
+      "solve_seconds": 0.004471,
+      "validate_seconds": 0.000124
+    },
+    {
+      "index": 20,
+      "label": "random-6",
+      "n": 471,
+      "total_length": 21543,
+      "solve_seconds": 0.009065,
+      "validate_seconds": 0.000256
+    }
+  ],
+  "checks": [
+    "full20 legality and output recomputation",
+    "small count 0/1/2/3/10/20/25",
+    "same-seed deterministic",
+    "small generated list prefix consistency"
+  ]
+}

@@ -1,0 +1,1802 @@
+{
+  "format_version": 1,
+  "complete": true,
+  "config": {
+    "problems": [
+      "I",
+      "J",
+      "K",
+      "L",
+      "PREFIX",
+      "GRAPH"
+    ],
+    "count_per_problem": 20,
+    "seed": 778899,
+    "profile": "small"
+  },
+  "problems": {
+    "I": {
+      "title": "Sub-RBS 简单版",
+      "folder": "I",
+      "seed": 778910,
+      "cases": [
+        {
+          "index": 1,
+          "label": "I-sample",
+          "tags": [
+            "sample",
+            "small"
+          ],
+          "input": "I/1.in",
+          "output": "I/1.out",
+          "input_bytes": 27,
+          "output_bytes": 8,
+          "input_sha256": "14e2dfe8e225a54798adb50df9df71b8deae5e06ed731d484d44b5bcf7fc7be6",
+          "output_sha256": "bd5b420bf581418b63b8eeb73c1ac893a35726538b97d0af12ee66381df19ad8"
+        },
+        {
+          "index": 2,
+          "label": "I-tiny",
+          "tags": [
+            "tiny",
+            "counterexample",
+            "small"
+          ],
+          "input": "I/2.in",
+          "output": "I/2.out",
+          "input_bytes": 48,
+          "output_bytes": 16,
+          "input_sha256": "b065f3347b92a877d176c8df0a35eeb5be49c77d7cd114444261819903b44f42",
+          "output_sha256": "545b90f25bec16360d2e7d7c4ff00fbaeaa636c455227b4b9be40743a0dd482a"
+        },
+        {
+          "index": 3,
+          "label": "I-threshold",
+          "tags": [
+            "threshold",
+            "small"
+          ],
+          "input": "I/3.in",
+          "output": "I/3.out",
+          "input_bytes": 288,
+          "output_bytes": 60,
+          "input_sha256": "54cae4e635fe492123a06308c064be680a7211056b5675327f6f3033b170deeb",
+          "output_sha256": "480a3d1a871d752a8307a0b59177ede9f1f74d024dee63fa3e8932f10a1e6880"
+        },
+        {
+          "index": 4,
+          "label": "I-max-T",
+          "tags": [
+            "max-T",
+            "repeated",
+            "short",
+            "small"
+          ],
+          "input": "I/4.in",
+          "output": "I/4.out",
+          "input_bytes": 153,
+          "output_bytes": 90,
+          "input_sha256": "abdfad29626b8e58190e5ba9ad6ad46d25891a092e3a970d19ead0bf8551104c",
+          "output_sha256": "360eff860b7565657d0457ec1e745b5232d45970134c310b1dfd44f75ac105e3"
+        },
+        {
+          "index": 5,
+          "label": "I-nested",
+          "tags": [
+            "max-sum",
+            "nested",
+            "no-solution",
+            "small"
+          ],
+          "input": "I/5.in",
+          "output": "I/5.out",
+          "input_bytes": 207,
+          "output_bytes": 3,
+          "input_sha256": "a44c1b5cfd0b68df88398a914b24746f7a90e03df0560856c528c3e8637677b1",
+          "output_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28"
+        },
+        {
+          "index": 6,
+          "label": "I-alternating",
+          "tags": [
+            "max-sum",
+            "alternating",
+            "small"
+          ],
+          "input": "I/6.in",
+          "output": "I/6.out",
+          "input_bytes": 207,
+          "output_bytes": 4,
+          "input_sha256": "b745acaea277603692c47fa38f939462412eb0919f26d658f9678432f2658a6a",
+          "output_sha256": "5ba22c28ca5e198f96731dda13761ed0853d04cfe4e0399867caf9cea15c272e"
+        },
+        {
+          "index": 7,
+          "label": "I-threshold-1",
+          "tags": [
+            "max-sum",
+            "threshold",
+            "small"
+          ],
+          "input": "I/7.in",
+          "output": "I/7.out",
+          "input_bytes": 207,
+          "output_bytes": 3,
+          "input_sha256": "d9ea9899ccb2597ad655db160704a7c1fe50ee787169ed55b297042093ec5813",
+          "output_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28"
+        },
+        {
+          "index": 8,
+          "label": "I-threshold-2",
+          "tags": [
+            "max-sum",
+            "threshold",
+            "small"
+          ],
+          "input": "I/8.in",
+          "output": "I/8.out",
+          "input_bytes": 207,
+          "output_bytes": 4,
+          "input_sha256": "6885f11f2dc150e6b9e44f7f86fc30893cdeb99045eb40ac6e43bea9dd9ca0c4",
+          "output_sha256": "5ba22c28ca5e198f96731dda13761ed0853d04cfe4e0399867caf9cea15c272e"
+        },
+        {
+          "index": 9,
+          "label": "I-T-and-sum",
+          "tags": [
+            "max-T",
+            "max-sum",
+            "repeated",
+            "small"
+          ],
+          "input": "I/9.in",
+          "output": "I/9.out",
+          "input_bytes": 723,
+          "output_bytes": 90,
+          "input_sha256": "c27672f2ca0dff53b1b193ca0cc06115f9e2446be2c712b36c2cb329c57cd174",
+          "output_sha256": "73d235106bb52ff84c0d7ca6e68ad0fd44964b2d8a7c6c5ad319690870009a30"
+        },
+        {
+          "index": 10,
+          "label": "I-reflection",
+          "tags": [
+            "symmetry",
+            "repeated",
+            "small"
+          ],
+          "input": "I/10.in",
+          "output": "I/10.out",
+          "input_bytes": 82,
+          "output_bytes": 12,
+          "input_sha256": "37788d33c2bffe6f5ff55dfcc62f83580fcf552aa94ce290f38b621570cb454a",
+          "output_sha256": "91e5290f755f1c009b5466291ea420b12006c35dfcc9b3af40800f5af5268ad3"
+        },
+        {
+          "index": 11,
+          "label": "I-random-11",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "I/11.in",
+          "output": "I/11.out",
+          "input_bytes": 262,
+          "output_bytes": 24,
+          "input_sha256": "212a1e99743776d0e8a627e6deb8fbb077cb75e097380166378f836a1f8f38ad",
+          "output_sha256": "7e59ed248e12daa81e41c55d443b4c3b4c17ba571d99ba3cdf81993dd0a78317"
+        },
+        {
+          "index": 12,
+          "label": "I-random-12",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "I/12.in",
+          "output": "I/12.out",
+          "input_bytes": 43,
+          "output_bytes": 5,
+          "input_sha256": "61acab3d19266e77d3dbe395976cae79cca81d38e77d9a26782f4b540328a0c8",
+          "output_sha256": "2ab779b04d0d38d2f3b9945008f23f2a54d7f41d2e934125c46a75babdb4bec6"
+        },
+        {
+          "index": 13,
+          "label": "I-random-13",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "I/13.in",
+          "output": "I/13.out",
+          "input_bytes": 134,
+          "output_bytes": 15,
+          "input_sha256": "95092484d5453849ab3dc5f3cc67feb87834a8693a16fcbbae771209484550a0",
+          "output_sha256": "350db30f18a3179f98b06c82cd48377e26dc6fbccab7ce85ca87a8ec885340c4"
+        },
+        {
+          "index": 14,
+          "label": "I-random-14",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "I/14.in",
+          "output": "I/14.out",
+          "input_bytes": 251,
+          "output_bytes": 23,
+          "input_sha256": "a303d98ef6f36d95103bacb19b3c0d2c5468e79bd27c8a3be8204b4131edfea4",
+          "output_sha256": "feca74f556fd975e379e09f599f8b01a215f0027c3819446ec4d3beb23ea5d7b"
+        },
+        {
+          "index": 15,
+          "label": "I-random-15",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "I/15.in",
+          "output": "I/15.out",
+          "input_bytes": 149,
+          "output_bytes": 20,
+          "input_sha256": "923dd65d32f524152259f0c3d59d5ac298e33cc7c052c4c53682d241628e5295",
+          "output_sha256": "f353aa8e4e80c9e87c13016cc8435b4e08cf89f70ee954ff2b1ed9057ae10762"
+        },
+        {
+          "index": 16,
+          "label": "I-random-16",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "I/16.in",
+          "output": "I/16.out",
+          "input_bytes": 41,
+          "output_bytes": 6,
+          "input_sha256": "e3fb53e85637a60e597f3647df8c02900f31ec94f49a60c9a4e3bb27b8d1e6cd",
+          "output_sha256": "92c92a101460e2b03e501895677f6c77a5ead669a39cff2e4f655fd23b35faa6"
+        },
+        {
+          "index": 17,
+          "label": "I-random-17",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "I/17.in",
+          "output": "I/17.out",
+          "input_bytes": 75,
+          "output_bytes": 8,
+          "input_sha256": "37648b33dfdc19fe203fd2a973dae3b57931a00bf6efc2d9dd5e51c8f87c5ce9",
+          "output_sha256": "d9bd95e390aebc0cae260fdabef89236eeaadaba59c9ef2074d48f17d69065ef"
+        },
+        {
+          "index": 18,
+          "label": "I-random-18",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "I/18.in",
+          "output": "I/18.out",
+          "input_bytes": 132,
+          "output_bytes": 12,
+          "input_sha256": "947f01c086766d7d1c54aecabff465a3cdaf16de329c446b43afd9b5804b8ab6",
+          "output_sha256": "b04bc84e1e4f6b4ab0ffa9211ba4df6971e0b35c4269d2e0fa501f25081b22eb"
+        },
+        {
+          "index": 19,
+          "label": "I-random-19",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "I/19.in",
+          "output": "I/19.out",
+          "input_bytes": 228,
+          "output_bytes": 21,
+          "input_sha256": "d1b76a7a3897b46bdf1b4eb444aa8831bc4dbe3f76746957b4412a118de143b6",
+          "output_sha256": "b32f597f56ec96de9703ec0a83af190a35b17ec033b854651d6acf95500f7bb7"
+        },
+        {
+          "index": 20,
+          "label": "I-random-20",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "I/20.in",
+          "output": "I/20.out",
+          "input_bytes": 168,
+          "output_bytes": 15,
+          "input_sha256": "ac692d7e381c4aedfd4dca318f9fa55ccf26f06e0ad67757630c7799e6c6521f",
+          "output_sha256": "c4eca734bbf5bea623fb29247fbba5eae7fe85012a0c9395ca3dea831bb13080"
+        }
+      ]
+    },
+    "J": {
+      "title": "战争策略",
+      "folder": "J",
+      "seed": 778922,
+      "cases": [
+        {
+          "index": 1,
+          "label": "J-sample",
+          "tags": [
+            "sample",
+            "large-m",
+            "small"
+          ],
+          "input": "J/1.in",
+          "output": "J/1.out",
+          "input_bytes": 57,
+          "output_bytes": 16,
+          "input_sha256": "0705f9151afa15665bb4ff41892758d53eb787372b4d9eb779734b83e8893e62",
+          "output_sha256": "b282e4598251c7158281743a5983f2b4560bd14506d29bd51e331ee630c32c18"
+        },
+        {
+          "index": 2,
+          "label": "J-single-base",
+          "tags": [
+            "tiny",
+            "large-m",
+            "small"
+          ],
+          "input": "J/2.in",
+          "output": "J/2.out",
+          "input_bytes": 29,
+          "output_bytes": 6,
+          "input_sha256": "7f7049b10f5f91974161e6e6b26f2bc36b9332dfd8619cf5fa38269ad20b85e5",
+          "output_sha256": "ccce065269620747ca153e9a430d44b175cdc1f7e0958741b567250a1d6b1d95"
+        },
+        {
+          "index": 3,
+          "label": "J-threshold-reflection",
+          "tags": [
+            "threshold",
+            "symmetry",
+            "counterexample",
+            "small"
+          ],
+          "input": "J/3.in",
+          "output": "J/3.out",
+          "input_bytes": 950,
+          "output_bytes": 312,
+          "input_sha256": "0137df23eb41a49b302a5cb397fb961d14599688cc0407bfad03cd8c7f5ad829",
+          "output_sha256": "395546c7007c5140bcdce9e2744d5c6d9fe57ccea58ba90e8932b2ea42223d38"
+        },
+        {
+          "index": 4,
+          "label": "J-max-T",
+          "tags": [
+            "max-T",
+            "short",
+            "repeated",
+            "small"
+          ],
+          "input": "J/4.in",
+          "output": "J/4.out",
+          "input_bytes": 183,
+          "output_bytes": 60,
+          "input_sha256": "2c41f494c58661f5cf02187845d415171920e7db36d0fdacb3d8d0084f195c11",
+          "output_sha256": "2b2249ed866d53e057a1b5752afc0ff303f0e5cd15af2b2cc1c07b583d209975"
+        },
+        {
+          "index": 5,
+          "label": "J-large-m-full",
+          "tags": [
+            "max-sum",
+            "max-n",
+            "large-m",
+            "symmetry",
+            "small"
+          ],
+          "input": "J/5.in",
+          "output": "J/5.out",
+          "input_bytes": 38,
+          "output_bytes": 8,
+          "input_sha256": "b18762d88c5e6651fe1d831e2572916397d661ea09ec2c46f14e8be599c8f440",
+          "output_sha256": "11cf8a432e2c6bc488b0609c5608c9ef7e23b88da7971b2eb00f46d4d2126c20"
+        },
+        {
+          "index": 6,
+          "label": "J-endpoint-center",
+          "tags": [
+            "max-sum",
+            "counterexample",
+            "small"
+          ],
+          "input": "J/6.in",
+          "output": "J/6.out",
+          "input_bytes": 21,
+          "output_bytes": 6,
+          "input_sha256": "e81caf38726d83840a7e277f2f31036b851c214b8c532d3c8bafb5ffe133b7ca",
+          "output_sha256": "e4073a4c355358b3011c53cc03192669afaaf20dd7c6eb06c94cb0329c5ce02e"
+        },
+        {
+          "index": 7,
+          "label": "J-T-and-sum",
+          "tags": [
+            "max-T",
+            "max-sum",
+            "threshold",
+            "small"
+          ],
+          "input": "J/7.in",
+          "output": "J/7.out",
+          "input_bytes": 246,
+          "output_bytes": 78,
+          "input_sha256": "df0062f48233a2e1352c175301e4188d9b5a60430c4d99909506b1191b9a475c",
+          "output_sha256": "4e6b49ea1b10629135960cce8c47e00bd97c82252301e32573fb39f62edf718a"
+        },
+        {
+          "index": 8,
+          "label": "J-random-08",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "J/8.in",
+          "output": "J/8.out",
+          "input_bytes": 66,
+          "output_bytes": 15,
+          "input_sha256": "65f2e3df4b7195994d911ffd093811478b85657562afcd1f8ea6a0cdbc7d15ba",
+          "output_sha256": "bd92cc0ad2147a6d932412f246cc5e4d8f74611229d11f0b98b9ea00384dd24c"
+        },
+        {
+          "index": 9,
+          "label": "J-random-09",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "J/9.in",
+          "output": "J/9.out",
+          "input_bytes": 106,
+          "output_bytes": 20,
+          "input_sha256": "cf9e320e13f96e1e1bbcd7758b86d0531fddf7016dc1930c7c51be66c2db08c8",
+          "output_sha256": "4e16551e392b990c5713c2227484d21cbe78291033e3d080aa970cced1cfa067"
+        },
+        {
+          "index": 10,
+          "label": "J-random-10",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "J/10.in",
+          "output": "J/10.out",
+          "input_bytes": 59,
+          "output_bytes": 16,
+          "input_sha256": "b1badde336e78f67a9a0e1ff060eecec0c068096451c7375479bb5677fc68e89",
+          "output_sha256": "c1bd5b19dc0c8d691e1070b84d6c868e66d109df22379caf503348cdde41035e"
+        },
+        {
+          "index": 11,
+          "label": "J-random-11",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "J/11.in",
+          "output": "J/11.out",
+          "input_bytes": 16,
+          "output_bytes": 4,
+          "input_sha256": "95f790a0bf9ab66e4378a7cdc30ebb3dda0e97ef4b957679641ae7683b267258",
+          "output_sha256": "8d58f634a5b5051db5ee0bb9d005779b382be410e8ebd5144590f2f0429f9220"
+        },
+        {
+          "index": 12,
+          "label": "J-random-12",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "J/12.in",
+          "output": "J/12.out",
+          "input_bytes": 77,
+          "output_bytes": 18,
+          "input_sha256": "5962bfc7b2065d76ea8d030e0a8a8702cfe3adf510e41e104da6926c65a71356",
+          "output_sha256": "34e1620d45adbaea1394014f8f80ac8f9e27cf1a9368f11a76443566500873d8"
+        },
+        {
+          "index": 13,
+          "label": "J-random-13",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "J/13.in",
+          "output": "J/13.out",
+          "input_bytes": 25,
+          "output_bytes": 8,
+          "input_sha256": "09b3509cbd1d92c7b4ce59bfd5fee26900d17ccf340144489be06341b2863a05",
+          "output_sha256": "97bb903801708e4e3ccdc3d4ca55a7348d9d8aa375d67c4ecb4613ee05d516fc"
+        },
+        {
+          "index": 14,
+          "label": "J-random-14",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "J/14.in",
+          "output": "J/14.out",
+          "input_bytes": 44,
+          "output_bytes": 11,
+          "input_sha256": "002d0ce75f632db1cbae1dc2df41e9b53d934e10363fd42d057572aead87688d",
+          "output_sha256": "7f69b2f2715715aa619eb2ea67f72601916ab5bc9713486580d1a8f711ba29d5"
+        },
+        {
+          "index": 15,
+          "label": "J-random-15",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "J/15.in",
+          "output": "J/15.out",
+          "input_bytes": 8,
+          "output_bytes": 2,
+          "input_sha256": "b73d234009663ab89fef73d25178aca8d6f761eb4f0270cff1abaa7909ac6ba0",
+          "output_sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2"
+        },
+        {
+          "index": 16,
+          "label": "J-random-16",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "J/16.in",
+          "output": "J/16.out",
+          "input_bytes": 26,
+          "output_bytes": 7,
+          "input_sha256": "2bf3e374c429385dbeb58ef154a049e58b4f2d25199bfb1a31b65c035d5e41e5",
+          "output_sha256": "92e4b03e200dcf39874ba572bf9a9bae2fe061e5760b275b5d80d7dcb20acb87"
+        },
+        {
+          "index": 17,
+          "label": "J-random-17",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "J/17.in",
+          "output": "J/17.out",
+          "input_bytes": 88,
+          "output_bytes": 18,
+          "input_sha256": "9175b2a436614da0aa5e734debfb35238b1bc8fd54317bdc90df48030ad63bc2",
+          "output_sha256": "e5840eda58d6fdf641f05d900a0c464bf8c99634645bcbeb8f5068f5421598e3"
+        },
+        {
+          "index": 18,
+          "label": "J-random-18",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "J/18.in",
+          "output": "J/18.out",
+          "input_bytes": 17,
+          "output_bytes": 5,
+          "input_sha256": "9d6a01b68a7ffb71a74824ab2a58732c129c0debb9893f9eb02bf95bb7674a52",
+          "output_sha256": "865f8e1191a53ea8bf2ce91e242a92989b44c85772baf03bb14768f00f0e0a56"
+        },
+        {
+          "index": 19,
+          "label": "J-random-19",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "J/19.in",
+          "output": "J/19.out",
+          "input_bytes": 8,
+          "output_bytes": 2,
+          "input_sha256": "f6c2c48e4ccda2bd3833419586180c0533e825afe4512c10aa80d6a5de9ef3a7",
+          "output_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+        },
+        {
+          "index": 20,
+          "label": "J-random-20",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "J/20.in",
+          "output": "J/20.out",
+          "input_bytes": 76,
+          "output_bytes": 15,
+          "input_sha256": "b34ba49b1fd11f09abdd359be4129b5b68400c0b9e3db8ab049f19954255929a",
+          "output_sha256": "bbac266d1b638816c20f5e801e1600d920a8d814f54f54a5cd2a43fe3a56403f"
+        }
+      ]
+    },
+    "K": {
+      "title": "Fragmented Nim",
+      "folder": "K",
+      "seed": 778936,
+      "cases": [
+        {
+          "index": 1,
+          "label": "K-sample",
+          "tags": [
+            "sample",
+            "small"
+          ],
+          "input": "K/1.in",
+          "output": "K/1.out",
+          "input_bytes": 27,
+          "output_bytes": 16,
+          "input_sha256": "8fd5b290831fd24a6bb3b7477fd012518dd4709a93cbdd765797498732e92e57",
+          "output_sha256": "ac533b45d297e6605cbeef98df8a2149b18c8fd9effa0add7d5ca1061aba839a"
+        },
+        {
+          "index": 2,
+          "label": "K-tiny-classification",
+          "tags": [
+            "tiny",
+            "threshold",
+            "counterexample",
+            "small"
+          ],
+          "input": "K/2.in",
+          "output": "K/2.out",
+          "input_bytes": 67,
+          "output_bytes": 46,
+          "input_sha256": "e2e79114d6254c3a546267272fcb7c0a5c9cf073f567f4c6e3f7fb931604b984",
+          "output_sha256": "7ea11296c0e5b0bc6d2863ee2dc63331e0f60a79c514a3cf83803f6df84539ff"
+        },
+        {
+          "index": 3,
+          "label": "K-all-ones-parity",
+          "tags": [
+            "all-special",
+            "parity",
+            "small"
+          ],
+          "input": "K/3.in",
+          "output": "K/3.out",
+          "input_bytes": 186,
+          "output_bytes": 60,
+          "input_sha256": "f49b83bf5a716079e1d06c75e14c2d01333ceec7b99a4c02fc4b54c5f3843463",
+          "output_sha256": "0b2e031bb8eca70386fdd0fd29ec7f5ed5cd954b6403b07381136e1577008b37"
+        },
+        {
+          "index": 4,
+          "label": "K-ones-threshold",
+          "tags": [
+            "threshold",
+            "counterexample",
+            "small"
+          ],
+          "input": "K/4.in",
+          "output": "K/4.out",
+          "input_bytes": 201,
+          "output_bytes": 90,
+          "input_sha256": "992475806bf3c5f0674a1b4ffad294bc3ff27c23c211426dda637006c9527a43",
+          "output_sha256": "5c526173f2946bf9923dc0a3bd4618d8cc9609f4aa0e64ad65dbee2b17968be7"
+        },
+        {
+          "index": 5,
+          "label": "K-max-T",
+          "tags": [
+            "max-T",
+            "repeated",
+            "short",
+            "small"
+          ],
+          "input": "K/5.in",
+          "output": "K/5.out",
+          "input_bytes": 123,
+          "output_bytes": 180,
+          "input_sha256": "2762b57092ad16431d0c1452c5f1d2874773df4a0b3134a7b084779c75cbd3ba",
+          "output_sha256": "ad00cf8f94fc1187c5f5f7aed11f2aeb8be3caea987b684c217a23e90e6094ef"
+        },
+        {
+          "index": 6,
+          "label": "K-all-ones-full",
+          "tags": [
+            "max-sum",
+            "all-special",
+            "parity",
+            "small"
+          ],
+          "input": "K/6.in",
+          "output": "K/6.out",
+          "input_bytes": 406,
+          "output_bytes": 4,
+          "input_sha256": "2a4711b5381a6a74a168db29fd78cbf6e55a5a388ce1af52f5b4b9ce5bdef243",
+          "output_sha256": "e5ceb56bbcbcc843254b3500e054eb8e8fea0553400bd6ed8e6fe745d9f40846"
+        },
+        {
+          "index": 7,
+          "label": "K-all-large-full",
+          "tags": [
+            "max-sum",
+            "all-special",
+            "large-value",
+            "small"
+          ],
+          "input": "K/7.in",
+          "output": "K/7.out",
+          "input_bytes": 2206,
+          "output_bytes": 6,
+          "input_sha256": "4d921edeca34a0960151f9c348b857103d167790d16649a328e9ccd8e4da92f6",
+          "output_sha256": "dc3c6ea0958331c423499af6c2eb14f3c300faf367337c017e3b1b760ff41f2a"
+        },
+        {
+          "index": 8,
+          "label": "K-one-large-odd-ones",
+          "tags": [
+            "max-sum",
+            "threshold",
+            "small"
+          ],
+          "input": "K/8.in",
+          "output": "K/8.out",
+          "input_bytes": 415,
+          "output_bytes": 4,
+          "input_sha256": "98cd6261a2dbe2728c26c6a6c2d3ebf5220d3fb878094ce5ee4b1472e0b8484a",
+          "output_sha256": "e5ceb56bbcbcc843254b3500e054eb8e8fea0553400bd6ed8e6fe745d9f40846"
+        },
+        {
+          "index": 9,
+          "label": "K-two-large-even-ones",
+          "tags": [
+            "max-sum",
+            "threshold",
+            "small"
+          ],
+          "input": "K/9.in",
+          "output": "K/9.out",
+          "input_bytes": 415,
+          "output_bytes": 6,
+          "input_sha256": "50f40d8716270393abc0d6d697247b3a988e6ecfc954cffc8f5478c3d8d67f11",
+          "output_sha256": "dc3c6ea0958331c423499af6c2eb14f3c300faf367337c017e3b1b760ff41f2a"
+        },
+        {
+          "index": 10,
+          "label": "K-T-and-sum",
+          "tags": [
+            "max-T",
+            "max-sum",
+            "parity",
+            "repeated",
+            "small"
+          ],
+          "input": "K/10.in",
+          "output": "K/10.out",
+          "input_bytes": 1428,
+          "output_bytes": 150,
+          "input_sha256": "21edf4fc1fc033fe7e7740f60da8ed9d597780b7529ef1925369fe1c2f4ef2e0",
+          "output_sha256": "af5383f9f3481c8b41d62a050ab776ea480a71fcb3d17c78e6c922f05b219bc6"
+        },
+        {
+          "index": 11,
+          "label": "K-permutation",
+          "tags": [
+            "symmetry",
+            "small"
+          ],
+          "input": "K/11.in",
+          "output": "K/11.out",
+          "input_bytes": 71,
+          "output_bytes": 12,
+          "input_sha256": "4db4b48f60cf7533d125e131aa0ad4f42f4761ce27de0f6b06da5eb542468874",
+          "output_sha256": "bdb16d514b2c904f89792e00b111fb0e23bc2db9bb9e194a4b68fcf16c6db0d9"
+        },
+        {
+          "index": 12,
+          "label": "K-random-12",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "K/12.in",
+          "output": "K/12.out",
+          "input_bytes": 87,
+          "output_bytes": 18,
+          "input_sha256": "d02b34ce1af3e2cc39bb9179ec236a20b64906f55ac5266dc8c1133d821650bc",
+          "output_sha256": "4fc3ce78ba9f139f2f9c794999131a1a216362ba3c4a9f4b5f8dc5b82063aa0c"
+        },
+        {
+          "index": 13,
+          "label": "K-random-13",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "K/13.in",
+          "output": "K/13.out",
+          "input_bytes": 337,
+          "output_bytes": 28,
+          "input_sha256": "19153eca4d505543fa6c19158e812e2ad194618aaa7991fee3403e9f08c36845",
+          "output_sha256": "27d0515df2fb7dbb56de1163c0f92a006ffe9e4e9c31eb25a89a9217c3a12726"
+        },
+        {
+          "index": 14,
+          "label": "K-random-14",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "K/14.in",
+          "output": "K/14.out",
+          "input_bytes": 17,
+          "output_bytes": 6,
+          "input_sha256": "1aba5e281b8553349af2e3fb3d05eb709d07f76c11da6115d2a6688f48c92d55",
+          "output_sha256": "dc3c6ea0958331c423499af6c2eb14f3c300faf367337c017e3b1b760ff41f2a"
+        },
+        {
+          "index": 15,
+          "label": "K-random-15",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "K/15.in",
+          "output": "K/15.out",
+          "input_bytes": 99,
+          "output_bytes": 24,
+          "input_sha256": "ffe4c528c4d18e60729259a04f251da6a7a16f47e8f029c7d1aa3984139d5eeb",
+          "output_sha256": "b22c4a7ecd9159140d13ce381ced82e3998e33a6782d018e4cf101a5741682e1"
+        },
+        {
+          "index": 16,
+          "label": "K-random-16",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "K/16.in",
+          "output": "K/16.out",
+          "input_bytes": 286,
+          "output_bytes": 32,
+          "input_sha256": "a573249b1cb53b59ed1111f0c11a873cb2bd5b041bcc5dde8bb85bbee2cb0f73",
+          "output_sha256": "d74f681f0de63de6a9cc4a5aabb0006ddfa65ec96dffac3f8dffa775df0b1b7d"
+        },
+        {
+          "index": 17,
+          "label": "K-random-17",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "K/17.in",
+          "output": "K/17.out",
+          "input_bytes": 399,
+          "output_bytes": 30,
+          "input_sha256": "381d123b78a1c80c93e2c7ea46c91210d1fb62f8bd24617c4270380cf1b95565",
+          "output_sha256": "17da972b08fb0cbf29e2a7a7b8e9c688572e24800b4d2835504c55402f6e0c22"
+        },
+        {
+          "index": 18,
+          "label": "K-random-18",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "K/18.in",
+          "output": "K/18.out",
+          "input_bytes": 94,
+          "output_bytes": 10,
+          "input_sha256": "464af33aa21bb0d06232faab14682781b82f5590ba540e6daff26f8d0cb6c8f9",
+          "output_sha256": "081a774cb12f7bd5ea746c3b516da7b5bb8d6e7f62a30c6416f1e79c8958aef7"
+        },
+        {
+          "index": 19,
+          "label": "K-random-19",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "K/19.in",
+          "output": "K/19.out",
+          "input_bytes": 125,
+          "output_bytes": 18,
+          "input_sha256": "7fbcf00a0382b347304309a9b9a202f3f56823006f6463a9645724248af2ae2b",
+          "output_sha256": "4fc3ce78ba9f139f2f9c794999131a1a216362ba3c4a9f4b5f8dc5b82063aa0c"
+        },
+        {
+          "index": 20,
+          "label": "K-random-20",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "K/20.in",
+          "output": "K/20.out",
+          "input_bytes": 130,
+          "output_bytes": 22,
+          "input_sha256": "c19764286d439de5ad00bc99441f4ea9fca04f11d5005b0ee9d80e199e89c2d0",
+          "output_sha256": "8fb08ce5159ba0d5d97d43b7cb3eef70fdde50b224865dd28a2c613167295b9b"
+        }
+      ]
+    },
+    "L": {
+      "title": "Sub-RBS 困难版",
+      "folder": "L",
+      "seed": 778952,
+      "cases": [
+        {
+          "index": 1,
+          "label": "L-sample",
+          "tags": [
+            "sample",
+            "illegal",
+            "odd",
+            "small"
+          ],
+          "input": "L/1.in",
+          "output": "L/1.out",
+          "input_bytes": 61,
+          "output_bytes": 16,
+          "input_sha256": "47afa0548520262f1916ed90acf27ae5e5ac12acc51f2de9a20fbc637919f4d0",
+          "output_sha256": "abbab321fdbf6615dea113baec6698b65c846427325b492da769eca24432de3f"
+        },
+        {
+          "index": 2,
+          "label": "L-tiny",
+          "tags": [
+            "tiny",
+            "illegal",
+            "odd",
+            "counterexample",
+            "small"
+          ],
+          "input": "L/2.in",
+          "output": "L/2.out",
+          "input_bytes": 75,
+          "output_bytes": 24,
+          "input_sha256": "48c4d0968a0ce091f576e3667934c2cdf5a7c04d6d993c7c1ba83fb622c59453",
+          "output_sha256": "dac34a3a8d2c58d1b794d96413593122ba02d69e0779a8323fda0d87ce813ccd"
+        },
+        {
+          "index": 3,
+          "label": "L-max-T-short",
+          "tags": [
+            "max-T",
+            "short",
+            "repeated",
+            "illegal",
+            "small"
+          ],
+          "input": "L/3.in",
+          "output": "L/3.out",
+          "input_bytes": 123,
+          "output_bytes": 60,
+          "input_sha256": "e03ce386516bae70121e49e20bc9149806437fa46f3f9b64041e752b9a0f56af",
+          "output_sha256": "f31c890060776b620cec2f2cf2d0af605b792af3ddfa4525fd9571eba866f78c"
+        },
+        {
+          "index": 4,
+          "label": "L-all-open",
+          "tags": [
+            "max-sum",
+            "all-special",
+            "illegal",
+            "small"
+          ],
+          "input": "L/4.in",
+          "output": "L/4.out",
+          "input_bytes": 36,
+          "output_bytes": 2,
+          "input_sha256": "58e2a0996464debcd5fcc1416d55f6fdb7cfdfdc461db116880cda131a772447",
+          "output_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "index": 5,
+          "label": "L-all-close",
+          "tags": [
+            "max-sum",
+            "all-special",
+            "illegal",
+            "small"
+          ],
+          "input": "L/5.in",
+          "output": "L/5.out",
+          "input_bytes": 36,
+          "output_bytes": 2,
+          "input_sha256": "beb95926d4138ccdd1fc58cc4086cd6b1745ab008b1111f8e6d02d979ea8cb0a",
+          "output_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "index": 6,
+          "label": "L-nested",
+          "tags": [
+            "max-sum",
+            "nested",
+            "small"
+          ],
+          "input": "L/6.in",
+          "output": "L/6.out",
+          "input_bytes": 36,
+          "output_bytes": 2,
+          "input_sha256": "9055ae1fc34d60cf9d6f9ce70f1857f0a94baf3978998d272ca2c35868d9e666",
+          "output_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "index": 7,
+          "label": "L-alternating",
+          "tags": [
+            "max-sum",
+            "alternating",
+            "modulo",
+            "small"
+          ],
+          "input": "L/7.in",
+          "output": "L/7.out",
+          "input_bytes": 36,
+          "output_bytes": 10,
+          "input_sha256": "27a016c700a4c30c962b02ffcecf1a7c6d94c2a7d784c686660ee2e4851101cb",
+          "output_sha256": "1d9b1f2db9dc1438762d9c497d1c6366f8568447f696f39737aef8f5e35668c4"
+        },
+        {
+          "index": 8,
+          "label": "L-reverse-alternating",
+          "tags": [
+            "max-sum",
+            "illegal",
+            "modulo",
+            "small"
+          ],
+          "input": "L/8.in",
+          "output": "L/8.out",
+          "input_bytes": 36,
+          "output_bytes": 10,
+          "input_sha256": "5bc0be6cbd7bf31d09b907d5ceac350727498157a8c9a954240d451454d0c9b8",
+          "output_sha256": "f1fbd608243b52350a6f09d5efa2fd7c480b1f6b6c2157142f454fc7b16f4e34"
+        },
+        {
+          "index": 9,
+          "label": "L-phase-threshold",
+          "tags": [
+            "threshold",
+            "small"
+          ],
+          "input": "L/9.in",
+          "output": "L/9.out",
+          "input_bytes": 84,
+          "output_bytes": 20,
+          "input_sha256": "c04bea5010c56fe2b790367d1ecc3aad34103c468bacaf9e498450638ebaf2b8",
+          "output_sha256": "6ef458aa0a632adc719ac4f25bc270eafca55d95a649ea4bfe614a20c48a81ed"
+        },
+        {
+          "index": 10,
+          "label": "L-repeated-score",
+          "tags": [
+            "max-sum",
+            "repeated",
+            "small"
+          ],
+          "input": "L/10.in",
+          "output": "L/10.out",
+          "input_bytes": 47,
+          "output_bytes": 10,
+          "input_sha256": "c07d4015d669a869416b6a245fad5d8aa60a0c4c47372d637466f9261e320c05",
+          "output_sha256": "281ab584adf0d7e6902a8418ac150c3c2b7f756a379b0c6afbb449db083e2f86"
+        },
+        {
+          "index": 11,
+          "label": "L-reflection-padding",
+          "tags": [
+            "symmetry",
+            "illegal",
+            "odd",
+            "small"
+          ],
+          "input": "L/11.in",
+          "output": "L/11.out",
+          "input_bytes": 84,
+          "output_bytes": 24,
+          "input_sha256": "46906b99527f334f8e2ebc8602e4d412112e676c8d8cad470abf0de08ad005f2",
+          "output_sha256": "b66bc1ff42423312eb73ccca62f458eed914af9f7926af073e009083b74f4319"
+        },
+        {
+          "index": 12,
+          "label": "L-T-and-sum",
+          "tags": [
+            "max-T",
+            "max-sum",
+            "odd",
+            "illegal",
+            "small"
+          ],
+          "input": "L/12.in",
+          "output": "L/12.out",
+          "input_bytes": 63,
+          "output_bytes": 20,
+          "input_sha256": "24f5aded1db3d8679cdbf400b8128f111db386c4458e8b2f6f7df21a13484c9b",
+          "output_sha256": "bb1ad350d4a9708d010c2b31d96f014921895bb63f6ebb9a3378d985cafe7e64"
+        },
+        {
+          "index": 13,
+          "label": "L-odd-near-limit",
+          "tags": [
+            "odd",
+            "illegal",
+            "modulo",
+            "small"
+          ],
+          "input": "L/13.in",
+          "output": "L/13.out",
+          "input_bytes": 35,
+          "output_bytes": 10,
+          "input_sha256": "3c805082e3050459bd8f4474f5ee3c6f284f08dd2a6ab47f06963e7c6edc73d7",
+          "output_sha256": "f1fbd608243b52350a6f09d5efa2fd7c480b1f6b6c2157142f454fc7b16f4e34"
+        },
+        {
+          "index": 14,
+          "label": "L-random-14",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "L/14.in",
+          "output": "L/14.out",
+          "input_bytes": 33,
+          "output_bytes": 8,
+          "input_sha256": "eeb50df1b8faf86f80dd310aa6982c2054d61f3df6dc0000c7b1763eed1e7c7c",
+          "output_sha256": "00760d6839878b28a710f598033ed723971c5fe2f864556cb7086c07acfb1a06"
+        },
+        {
+          "index": 15,
+          "label": "L-random-15",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "L/15.in",
+          "output": "L/15.out",
+          "input_bytes": 18,
+          "output_bytes": 4,
+          "input_sha256": "2d0b6deefdbe45e46fdc8bc3271acaac4828f1779ebeaac092bc358ca27bf2b1",
+          "output_sha256": "52f96c26a39ed25108a6db43d6e11c6051eba8a498a5baab1891adfa7ac7c262"
+        },
+        {
+          "index": 16,
+          "label": "L-random-16",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "L/16.in",
+          "output": "L/16.out",
+          "input_bytes": 30,
+          "output_bytes": 6,
+          "input_sha256": "16ac05bb06aa5de984b0c7bd6b1b441c3aeaebacd4add8f24bde2325957cd20d",
+          "output_sha256": "f456c1ffc6a33cd5dae1ca90cf499aadeabb167b9e687175a8fc62476833374c"
+        },
+        {
+          "index": 17,
+          "label": "L-random-17",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "L/17.in",
+          "output": "L/17.out",
+          "input_bytes": 46,
+          "output_bytes": 10,
+          "input_sha256": "b6fd29e96f22f107d5e60281e6153bcbed6ef9f8140a193b3b1be7c3002abdc0",
+          "output_sha256": "aeec6cd696078c273d36ddb33500d5af1aeac51b1b65a725363f3ae5728dd8c6"
+        },
+        {
+          "index": 18,
+          "label": "L-random-18",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "L/18.in",
+          "output": "L/18.out",
+          "input_bytes": 46,
+          "output_bytes": 10,
+          "input_sha256": "5f2fa6f57b229fb4a8417883383032a52393b578e1f89f1b20f195caa47a3312",
+          "output_sha256": "aeec6cd696078c273d36ddb33500d5af1aeac51b1b65a725363f3ae5728dd8c6"
+        },
+        {
+          "index": 19,
+          "label": "L-random-19",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "L/19.in",
+          "output": "L/19.out",
+          "input_bytes": 26,
+          "output_bytes": 4,
+          "input_sha256": "4ade97d352f9fe324f7fe34160d58328370b9e4fd00297b25d370ef6680fe86f",
+          "output_sha256": "52f96c26a39ed25108a6db43d6e11c6051eba8a498a5baab1891adfa7ac7c262"
+        },
+        {
+          "index": 20,
+          "label": "L-random-20",
+          "tags": [
+            "random",
+            "small"
+          ],
+          "input": "L/20.in",
+          "output": "L/20.out",
+          "input_bytes": 21,
+          "output_bytes": 6,
+          "input_sha256": "d5e1da3d94b4826fd5b1c1bd7066e0a09473298dc826a0cfc514089b8ad71f11",
+          "output_sha256": "f456c1ffc6a33cd5dae1ca90cf499aadeabb167b9e687175a8fc62476833374c"
+        }
+      ]
+    },
+    "PREFIX": {
+      "title": "最长公共前缀",
+      "folder": "最长公共前缀",
+      "seed": 778970,
+      "cases": [
+        {
+          "index": 1,
+          "label": "sample-1",
+          "tags": [
+            "sample"
+          ],
+          "input": "最长公共前缀/1.in",
+          "output": "最长公共前缀/1.out",
+          "input_bytes": 16,
+          "output_bytes": 9,
+          "input_sha256": "1532c6461a14efe772261160a9b99f183263d7ffb055a60d3c890ab3315fa4f0",
+          "output_sha256": "d3820a3c35d829ffa45f5e07cab64fd550e6cf974a7262b8ced71ef152b96616"
+        },
+        {
+          "index": 2,
+          "label": "sample-2",
+          "tags": [
+            "sample"
+          ],
+          "input": "最长公共前缀/2.in",
+          "output": "最长公共前缀/2.out",
+          "input_bytes": 24,
+          "output_bytes": 21,
+          "input_sha256": "4c1e959ed5407e81c8772377e5d0a17a7eba711d7d9b939d38aef649fe96417a",
+          "output_sha256": "bf4f12215c08b866fa69f0f33d28c9b29070b1390d260080203a6a6be46070c6"
+        },
+        {
+          "index": 3,
+          "label": "singleton",
+          "tags": [
+            "minimum"
+          ],
+          "input": "最长公共前缀/3.in",
+          "output": "最长公共前缀/3.out",
+          "input_bytes": 4,
+          "output_bytes": 2,
+          "input_sha256": "2ca6ff62f75b34051d34914c29499688dd1a80a1e6f2fc3d316ca2ed7f9952c3",
+          "output_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "index": 4,
+          "label": "identical",
+          "tags": [
+            "duplicates"
+          ],
+          "input": "最长公共前缀/4.in",
+          "output": "最长公共前缀/4.out",
+          "input_bytes": 323,
+          "output_bytes": 114,
+          "input_sha256": "387b80baff3d1d227eff3c03e9542309d7290001a51c4632810fecb1a4a32a53",
+          "output_sha256": "cbadafe1ced17d2033a481f0e49bfc045675dd39140a6484c4865cd4aa6a34ef"
+        },
+        {
+          "index": 5,
+          "label": "descending-prefix-chain",
+          "tags": [
+            "prefix-chain",
+            "order"
+          ],
+          "input": "最长公共前缀/5.in",
+          "output": "最长公共前缀/5.out",
+          "input_bytes": 863,
+          "output_bytes": 158,
+          "input_sha256": "ee93e9c77356f09c5ae1966a51125fffc7950941cf1e9491b60f2bf1d98cab69",
+          "output_sha256": "3a260d6bcf246d6e0b4ccc458d8a83dfbf4e7637ae4ce7d8423163a95dd4cd10"
+        },
+        {
+          "index": 6,
+          "label": "long-common-prefix",
+          "tags": [
+            "long-lcp"
+          ],
+          "input": "最长公共前缀/6.in",
+          "output": "最长公共前缀/6.out",
+          "input_bytes": 4424,
+          "output_bytes": 380,
+          "input_sha256": "dab035f93e5868eb8105ee9ffb69f2b8cbba86a24c3ef89f67bf59541f18f57b",
+          "output_sha256": "ec26c82b6379b7bf2d0022c6b069abca8569467b77663dd06d2ccdb9b5ea1aec"
+        },
+        {
+          "index": 7,
+          "label": "different-first-letters",
+          "tags": [
+            "zero-lcp",
+            "duplicates"
+          ],
+          "input": "最长公共前缀/7.in",
+          "output": "最长公共前缀/7.out",
+          "input_bytes": 420,
+          "output_bytes": 1047,
+          "input_sha256": "8b2c1996018e50098ed626879a98586dd00fc4625dc6e8af949a423d5335aac5",
+          "output_sha256": "c63348f2fd11aa61abfc95aadcc62fa23ca5c9ff589c918320589ac8afa9b7cb"
+        },
+        {
+          "index": 8,
+          "label": "repeated-branches",
+          "tags": [
+            "branching",
+            "duplicates"
+          ],
+          "input": "最长公共前缀/8.in",
+          "output": "最长公共前缀/8.out",
+          "input_bytes": 364,
+          "output_bytes": 464,
+          "input_sha256": "638bd7f5570e6ffb36a5d9f5d7e20c12cf1d37c325180c8b385d6f02aa16686e",
+          "output_sha256": "66124dba9b38593f63eeb817d6efbd10fd79282cd63a1befe872727abfee7d1a"
+        },
+        {
+          "index": 9,
+          "label": "max-depth-thresholds",
+          "tags": [
+            "threshold-updates",
+            "order"
+          ],
+          "input": "最长公共前缀/9.in",
+          "output": "最长公共前缀/9.out",
+          "input_bytes": 322,
+          "output_bytes": 23,
+          "input_sha256": "ca8aa51e92a92c4b4f63807debb0f0af732ff872a393ddaa6c3ef3c2ff79503b",
+          "output_sha256": "9766051c91f1c90ab32053b4ee72e7e5b6c24b0d73d8b9e08dbccd4b27910812"
+        },
+        {
+          "index": 10,
+          "label": "shuffled-prefix-chain",
+          "tags": [
+            "prefix-chain",
+            "order"
+          ],
+          "input": "最长公共前缀/10.in",
+          "output": "最长公共前缀/10.out",
+          "input_bytes": 10204,
+          "output_bytes": 500,
+          "input_sha256": "0bf099ce4840adcdcd4013bdd6ef145eee8b65ddbb5d6d10db77423bf61cbf4b",
+          "output_sha256": "6f55d6ab7e3e4e24df7247206463ef8549f96b2cd9095dd0d114bbe8b6a8e62f"
+        },
+        {
+          "index": 11,
+          "label": "max-n-short-strings",
+          "tags": [
+            "small-n",
+            "duplicates"
+          ],
+          "input": "最长公共前缀/11.in",
+          "output": "最长公共前缀/11.out",
+          "input_bytes": 2005,
+          "output_bytes": 6353,
+          "input_sha256": "db8cefb6c70a26d72cd84c30cd77cc25981d05255736d03fa4a75c5a220c1c59",
+          "output_sha256": "b6ae85d22cfad9c2b6bad336e4150da8d43b032a195be2439ffc78a49d81f68d"
+        },
+        {
+          "index": 12,
+          "label": "max-single-length",
+          "tags": [
+            "small-length",
+            "deep-trie"
+          ],
+          "input": "最长公共前缀/12.in",
+          "output": "最长公共前缀/12.out",
+          "input_bytes": 2003,
+          "output_bytes": 5,
+          "input_sha256": "69b6ed2225b6f2cd13268c3ff34f39077b7d092e5b11e10b442f72ac83e6663f",
+          "output_sha256": "8070d7385ec2439ca5d8d415c003cfde188803fc20d7f89291883a8ac4d61c9d"
+        },
+        {
+          "index": 13,
+          "label": "max-shared-depth",
+          "tags": [
+            "small-length",
+            "long-lcp"
+          ],
+          "input": "最长公共前缀/13.in",
+          "output": "最长公共前缀/13.out",
+          "input_bytes": 2004,
+          "output_bytes": 10,
+          "input_sha256": "829a3e3aa5a839a503b3788b3e2261d6e6dc682b9dd33f4246498ebc204ef820",
+          "output_sha256": "70d7bdbc8ebab883a2096dc817d2069233b313ff79f1cfa6fd350c9f351f80f9"
+        },
+        {
+          "index": 14,
+          "label": "wide-trie-total-limit",
+          "tags": [
+            "small-length",
+            "branching"
+          ],
+          "input": "最长公共前缀/14.in",
+          "output": "最长公共前缀/14.out",
+          "input_bytes": 1954,
+          "output_bytes": 705,
+          "input_sha256": "15defdb15683923d8a027f9a5de57416c5eb572c26bf297c791ec26fa8ac4a76",
+          "output_sha256": "adcf71eca0a0b10943d8db5e608f9645a89686a4f74fdbd66f70252d358a9d80"
+        },
+        {
+          "index": 15,
+          "label": "random-1",
+          "tags": [
+            "random",
+            "duplicates"
+          ],
+          "input": "最长公共前缀/15.in",
+          "output": "最长公共前缀/15.out",
+          "input_bytes": 681,
+          "output_bytes": 305,
+          "input_sha256": "6342ff0fbaf2868b5f7b61b35f79fe5148f605ba918719c500d0788a19babe9c",
+          "output_sha256": "752bc2554e7d16ae03c9e0aeb3b07b1832f7f9c99b0af4d79c98e02f88424b3b"
+        },
+        {
+          "index": 16,
+          "label": "random-2",
+          "tags": [
+            "random",
+            "duplicates"
+          ],
+          "input": "最长公共前缀/16.in",
+          "output": "最长公共前缀/16.out",
+          "input_bytes": 525,
+          "output_bytes": 259,
+          "input_sha256": "173c44749d348c2b49e10453593da936130c7cc54b007c4e4aafd25ec1053ebe",
+          "output_sha256": "b8068499d5532f029771634aee66033d590b4a39fa2a79cdbf503ff8721dfc49"
+        },
+        {
+          "index": 17,
+          "label": "random-3",
+          "tags": [
+            "random",
+            "duplicates"
+          ],
+          "input": "最长公共前缀/17.in",
+          "output": "最长公共前缀/17.out",
+          "input_bytes": 584,
+          "output_bytes": 225,
+          "input_sha256": "28c78888dc4b01dde473ce864b644aca9b59b1c169e829d805caf92baa801c86",
+          "output_sha256": "9a5a5e2d7c04632d7c775ac60f51ae57cbe0e5bc8932485168e1b25e4461ee97"
+        },
+        {
+          "index": 18,
+          "label": "random-4",
+          "tags": [
+            "random",
+            "duplicates"
+          ],
+          "input": "最长公共前缀/18.in",
+          "output": "最长公共前缀/18.out",
+          "input_bytes": 893,
+          "output_bytes": 348,
+          "input_sha256": "bc5c1d878d8aae764b28af2f4a470a5992a99bca18141f604b7d170d595b90bf",
+          "output_sha256": "ec29697b16ec5107a2530d718d87595b74913de00d9a8cd40d3d48dee9fee279"
+        },
+        {
+          "index": 19,
+          "label": "random-5",
+          "tags": [
+            "random",
+            "duplicates"
+          ],
+          "input": "最长公共前缀/19.in",
+          "output": "最长公共前缀/19.out",
+          "input_bytes": 751,
+          "output_bytes": 328,
+          "input_sha256": "0c97388fd9079e9d1c53a654d7405307bb9069825b4ec93acb419b4608313ae0",
+          "output_sha256": "ef859c097bd8698fab0565bf83f87d24cb3bc3f871e89719905ac1b0e7c5ebc5"
+        },
+        {
+          "index": 20,
+          "label": "random-6",
+          "tags": [
+            "random",
+            "duplicates"
+          ],
+          "input": "最长公共前缀/20.in",
+          "output": "最长公共前缀/20.out",
+          "input_bytes": 639,
+          "output_bytes": 315,
+          "input_sha256": "67152a341d08cff39b7ec28ba2c45d2231ecfe8c16ad5955c19197ef01c1387e",
+          "output_sha256": "4d2add582ff05641418372e2163ec132b9fbe060d497ebbcf643ef8e2f65a603"
+        }
+      ]
+    },
+    "GRAPH": {
+      "title": "降低配送费用",
+      "folder": "图论",
+      "seed": 778988,
+      "cases": [
+        {
+          "index": 1,
+          "label": "sample-1",
+          "tags": [
+            "sample"
+          ],
+          "input": "图论/1.in",
+          "output": "图论/1.out",
+          "input_bytes": 44,
+          "output_bytes": 3,
+          "input_sha256": "c6a6e97955732fd80d9b49230e3410b42d9f8cf70f8a7b3761c9660d3bf12d67",
+          "output_sha256": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56"
+        },
+        {
+          "index": 2,
+          "label": "sample-2",
+          "tags": [
+            "sample"
+          ],
+          "input": "图论/2.in",
+          "output": "图论/2.out",
+          "input_bytes": 52,
+          "output_bytes": 3,
+          "input_sha256": "b4ce78a58df37cf5944e2a3e1496742b5c0b553c01eb0ff5d58e988fe9d058da",
+          "output_sha256": "1a252402972f6057fa53cc172b52b9ffca698e18311facd0f3b06ecaaef79e17"
+        },
+        {
+          "index": 3,
+          "label": "minimum-farthest",
+          "tags": [
+            "minimum",
+            "farthest",
+            "max-weight"
+          ],
+          "input": "图论/3.in",
+          "output": "图论/3.out",
+          "input_bytes": 19,
+          "output_bytes": 2,
+          "input_sha256": "8a1d2da8c4567ce66d8681cdb4f2d3a640f1d26a7671d92c05cd8d779c9771d8",
+          "output_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "index": 4,
+          "label": "chain-repeated-farthest",
+          "tags": [
+            "chain",
+            "farthest",
+            "duplicates",
+            "same-point"
+          ],
+          "input": "图论/4.in",
+          "output": "图论/4.out",
+          "input_bytes": 159,
+          "output_bytes": 5,
+          "input_sha256": "24b2320e478555210f4f657422cf2cfe82c7fa0720c5f62d416446f5edc3af01",
+          "output_sha256": "d17b23606a994e3b7740f100747960bfba7bdb814fc38bf0a25b43afd0a950b9"
+        },
+        {
+          "index": 5,
+          "label": "star-tree",
+          "tags": [
+            "tree",
+            "global-choice"
+          ],
+          "input": "图论/5.in",
+          "output": "图论/5.out",
+          "input_bytes": 175,
+          "output_bytes": 5,
+          "input_sha256": "cf52d31d29c84622ede4835e0c95585e85909bfac3cb1198d9199a93459c0e8c",
+          "output_sha256": "d305e74c1e668cbcae72a01b4c87792c7091260821c613cedee882d91fafa929"
+        },
+        {
+          "index": 6,
+          "label": "cycle-alternative-paths",
+          "tags": [
+            "cycle",
+            "alternative-paths"
+          ],
+          "input": "图论/6.in",
+          "output": "图论/6.out",
+          "input_bytes": 86,
+          "output_bytes": 3,
+          "input_sha256": "f890556055d1eefd109b1288eea0de8796c8094e4327afbc73f89ec825221d68",
+          "output_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0"
+        },
+        {
+          "index": 7,
+          "label": "complete-small",
+          "tags": [
+            "clique",
+            "same-point"
+          ],
+          "input": "图论/7.in",
+          "output": "图论/7.out",
+          "input_bytes": 340,
+          "output_bytes": 4,
+          "input_sha256": "8e75d91581db91adaa1ed24ec6d21ca2a162cc240dadfa97dfbe800c55f60c89",
+          "output_sha256": "5d5a4c108c8c7450f948d9e81796228b5d72d5e1d24389465c170ae0ea8608f1"
+        },
+        {
+          "index": 8,
+          "label": "optimal-not-heaviest",
+          "tags": [
+            "nonmax-optimal",
+            "duplicates"
+          ],
+          "input": "图论/8.in",
+          "output": "图论/8.out",
+          "input_bytes": 88,
+          "output_bytes": 3,
+          "input_sha256": "d4187a4054e4b07300401b979f56bebe33c458f6544899a5fb2132dadc9805ca",
+          "output_sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f"
+        },
+        {
+          "index": 9,
+          "label": "all-same-point-no-effect",
+          "tags": [
+            "same-point",
+            "no-effect"
+          ],
+          "input": "图论/9.in",
+          "output": "图论/9.out",
+          "input_bytes": 115,
+          "output_bytes": 2,
+          "input_sha256": "31b8b66348aa270ed1ea316215fe01366e3516de85cc7b071c678fa0d9adf2ee",
+          "output_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "index": 10,
+          "label": "one-global-change",
+          "tags": [
+            "global-choice",
+            "duplicates"
+          ],
+          "input": "图论/10.in",
+          "output": "图论/10.out",
+          "input_bytes": 105,
+          "output_bytes": 3,
+          "input_sha256": "fbf819e57b2e6e624c338b6b439df229de1ccd9a8c245620575c2a3fdd2d463f",
+          "output_sha256": "7ea9844ae84eccbf55e8330640865e36c43521e45a1baec24233327aab7e6595"
+        },
+        {
+          "index": 11,
+          "label": "max-tree-distances",
+          "tags": [
+            "small-n",
+            "chain",
+            "large-answer"
+          ],
+          "input": "图论/11.in",
+          "output": "图论/11.out",
+          "input_bytes": 557,
+          "output_bytes": 7,
+          "input_sha256": "e9c13307b37c40da3fc045be5e7582b06a9e3b6a29fee5ace6874b6b55c04b94",
+          "output_sha256": "94b1173f621cd48a070723f28cfcd952f8c4cc346224e5c1069c0df62c50daf9"
+        },
+        {
+          "index": 12,
+          "label": "n-m-k-limit-cycle",
+          "tags": [
+            "n=m=k",
+            "small-limits",
+            "cycle"
+          ],
+          "input": "图论/12.in",
+          "output": "图论/12.out",
+          "input_bytes": 612,
+          "output_bytes": 7,
+          "input_sha256": "32aa674524e8c8d796902d70f3bac2802eb76bf487385271c0c5ff6a9a4e2bf5",
+          "output_sha256": "0e30ed41b844d230cfa4ceeb897ada0354d6c16017ee3ce3981435a6c5981ce4"
+        },
+        {
+          "index": 13,
+          "label": "dense-many-routes",
+          "tags": [
+            "clique",
+            "small-k"
+          ],
+          "input": "图论/13.in",
+          "output": "图论/13.out",
+          "input_bytes": 837,
+          "output_bytes": 6,
+          "input_sha256": "9ebd4b85cb637a46fa29c2e89e03afe78ae5eba4ec5c75b4b93c688ce4f3e33a",
+          "output_sha256": "3f9a4c4d037f472fe91084a8c70cc5acdfcc02fa1016bae820b0abc9b1a96492"
+        },
+        {
+          "index": 14,
+          "label": "route-multiplicity-limit",
+          "tags": [
+            "duplicates",
+            "small-k"
+          ],
+          "input": "图论/14.in",
+          "output": "图论/14.out",
+          "input_bytes": 579,
+          "output_bytes": 7,
+          "input_sha256": "e9a75f3196f79183036100ca8967728097e48eff96e2e2c036c0bc0bbf44989a",
+          "output_sha256": "ea97e0a888d1f1824e5e384c981dee69b9db327b185b705a59e79b101db08600"
+        },
+        {
+          "index": 15,
+          "label": "random-1",
+          "tags": [
+            "random",
+            "connected"
+          ],
+          "input": "图论/15.in",
+          "output": "图论/15.out",
+          "input_bytes": 306,
+          "output_bytes": 6,
+          "input_sha256": "b8d7df41527b95a97e27f0c73145e6ca6b81778c338f1485fe100164a55ed62b",
+          "output_sha256": "fb630383b1ad8b9d832db714fff01980cc998c64feec67bfdc91ee25f41be958"
+        },
+        {
+          "index": 16,
+          "label": "random-2",
+          "tags": [
+            "random",
+            "connected"
+          ],
+          "input": "图论/16.in",
+          "output": "图论/16.out",
+          "input_bytes": 768,
+          "output_bytes": 6,
+          "input_sha256": "52dbf4fab0f3908701d5242cf3d35dffeafae52153f01b2e1f0306bb629a098a",
+          "output_sha256": "32efb69ec5680b652b23329c142dc2b141d5da070be28a98f91106799f445be2"
+        },
+        {
+          "index": 17,
+          "label": "random-3",
+          "tags": [
+            "random",
+            "connected"
+          ],
+          "input": "图论/17.in",
+          "output": "图论/17.out",
+          "input_bytes": 261,
+          "output_bytes": 6,
+          "input_sha256": "483775ea310209e7e4c382c3190e423732fb6b059e934ecc91fac4e1777fba6d",
+          "output_sha256": "de45550db879cc9d50f12a64a09acb6c596f65b85e530c20b41e34d2046c0201"
+        },
+        {
+          "index": 18,
+          "label": "random-4",
+          "tags": [
+            "random",
+            "connected"
+          ],
+          "input": "图论/18.in",
+          "output": "图论/18.out",
+          "input_bytes": 502,
+          "output_bytes": 6,
+          "input_sha256": "c9b3357465c5158e8cb0719bab6f2bf3161b162dca3000464243af21c478d399",
+          "output_sha256": "196af106934125778f36e724d376646659214cef05ca0cacf2944408da64ec3b"
+        },
+        {
+          "index": 19,
+          "label": "random-5",
+          "tags": [
+            "random",
+            "connected"
+          ],
+          "input": "图论/19.in",
+          "output": "图论/19.out",
+          "input_bytes": 523,
+          "output_bytes": 6,
+          "input_sha256": "3d5ddeca7a6a12eefa964e6d8e1843494e60739770f6ceaba5f0dbd6350c05af",
+          "output_sha256": "82bc82df81848ced4282526daa489de51c90acb23fd49340566dd662ab82bd15"
+        },
+        {
+          "index": 20,
+          "label": "random-6",
+          "tags": [
+            "random",
+            "connected"
+          ],
+          "input": "图论/20.in",
+          "output": "图论/20.out",
+          "input_bytes": 648,
+          "output_bytes": 6,
+          "input_sha256": "2f5bb8a8088c59673164cfe38a121d884d88a05e35f8083031a2160c674d6160",
+          "output_sha256": "2076dd9e70cd718ba6f609ac76a1d157b5f0db5c8594a5b908e42ef2275f2ba0"
+        }
+      ]
+    }
+  }
+}

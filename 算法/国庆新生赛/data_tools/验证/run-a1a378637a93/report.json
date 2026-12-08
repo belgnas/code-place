@@ -1,0 +1,759 @@
+{
+  "data": "C:\\Users\\belgnas\\Desktop\\computer\\code\\算法\\国庆新生赛\\评测数据",
+  "python_recompute": false,
+  "cpp_crosscheck": true,
+  "problems": {
+    "I": {
+      "count": 20,
+      "cases": [
+        {
+          "index": 1,
+          "label": "I-sample",
+          "passed": true,
+          "cpp_seconds": 1.6308444999958738
+        },
+        {
+          "index": 2,
+          "label": "I-tiny",
+          "passed": true,
+          "cpp_seconds": 0.013351100002182648
+        },
+        {
+          "index": 3,
+          "label": "I-threshold",
+          "passed": true,
+          "cpp_seconds": 0.0144196000037482
+        },
+        {
+          "index": 4,
+          "label": "I-max-T",
+          "passed": true,
+          "cpp_seconds": 0.016888999998627696
+        },
+        {
+          "index": 5,
+          "label": "I-nested",
+          "passed": true,
+          "cpp_seconds": 0.015628799999831244
+        },
+        {
+          "index": 6,
+          "label": "I-alternating",
+          "passed": true,
+          "cpp_seconds": 0.01783459999569459
+        },
+        {
+          "index": 7,
+          "label": "I-threshold-1",
+          "passed": true,
+          "cpp_seconds": 0.015458099995157681
+        },
+        {
+          "index": 8,
+          "label": "I-threshold-2",
+          "passed": true,
+          "cpp_seconds": 0.015538600004219916
+        },
+        {
+          "index": 9,
+          "label": "I-T-and-sum",
+          "passed": true,
+          "cpp_seconds": 0.019047399997361936
+        },
+        {
+          "index": 10,
+          "label": "I-reflection",
+          "passed": true,
+          "cpp_seconds": 0.01546280000184197
+        },
+        {
+          "index": 11,
+          "label": "I-random-11",
+          "passed": true,
+          "cpp_seconds": 0.013505399998393841
+        },
+        {
+          "index": 12,
+          "label": "I-random-12",
+          "passed": true,
+          "cpp_seconds": 0.02301679999800399
+        },
+        {
+          "index": 13,
+          "label": "I-random-13",
+          "passed": true,
+          "cpp_seconds": 0.014031499995326158
+        },
+        {
+          "index": 14,
+          "label": "I-random-14",
+          "passed": true,
+          "cpp_seconds": 0.017078199998650234
+        },
+        {
+          "index": 15,
+          "label": "I-random-15",
+          "passed": true,
+          "cpp_seconds": 0.01339179999922635
+        },
+        {
+          "index": 16,
+          "label": "I-random-16",
+          "passed": true,
+          "cpp_seconds": 0.013381700002355501
+        },
+        {
+          "index": 17,
+          "label": "I-random-17",
+          "passed": true,
+          "cpp_seconds": 0.014077200001338497
+        },
+        {
+          "index": 18,
+          "label": "I-random-18",
+          "passed": true,
+          "cpp_seconds": 0.014720999999553896
+        },
+        {
+          "index": 19,
+          "label": "I-random-19",
+          "passed": true,
+          "cpp_seconds": 0.014860999996017199
+        },
+        {
+          "index": 20,
+          "label": "I-random-20",
+          "passed": true,
+          "cpp_seconds": 0.013508400006685406
+        }
+      ]
+    },
+    "J": {
+      "count": 20,
+      "cases": [
+        {
+          "index": 1,
+          "label": "J-sample",
+          "passed": true,
+          "cpp_seconds": 0.1265886999972281
+        },
+        {
+          "index": 2,
+          "label": "J-single-base",
+          "passed": true,
+          "cpp_seconds": 0.013698299997486174
+        },
+        {
+          "index": 3,
+          "label": "J-threshold-reflection",
+          "passed": true,
+          "cpp_seconds": 0.013954999994894024
+        },
+        {
+          "index": 4,
+          "label": "J-max-T",
+          "passed": true,
+          "cpp_seconds": 0.017692800000077114
+        },
+        {
+          "index": 5,
+          "label": "J-large-m-full",
+          "passed": true,
+          "cpp_seconds": 0.017043799998646136
+        },
+        {
+          "index": 6,
+          "label": "J-endpoint-center",
+          "passed": true,
+          "cpp_seconds": 0.015481999995245133
+        },
+        {
+          "index": 7,
+          "label": "J-T-and-sum",
+          "passed": true,
+          "cpp_seconds": 0.01833250000345288
+        },
+        {
+          "index": 8,
+          "label": "J-random-08",
+          "passed": true,
+          "cpp_seconds": 0.01543379999930039
+        },
+        {
+          "index": 9,
+          "label": "J-random-09",
+          "passed": true,
+          "cpp_seconds": 0.01570299999730196
+        },
+        {
+          "index": 10,
+          "label": "J-random-10",
+          "passed": true,
+          "cpp_seconds": 0.020290300002670847
+        },
+        {
+          "index": 11,
+          "label": "J-random-11",
+          "passed": true,
+          "cpp_seconds": 0.01380510000308277
+        },
+        {
+          "index": 12,
+          "label": "J-random-12",
+          "passed": true,
+          "cpp_seconds": 0.015385899998364039
+        },
+        {
+          "index": 13,
+          "label": "J-random-13",
+          "passed": true,
+          "cpp_seconds": 0.01396519999980228
+        },
+        {
+          "index": 14,
+          "label": "J-random-14",
+          "passed": true,
+          "cpp_seconds": 0.01491869999881601
+        },
+        {
+          "index": 15,
+          "label": "J-random-15",
+          "passed": true,
+          "cpp_seconds": 0.015058299999509472
+        },
+        {
+          "index": 16,
+          "label": "J-random-16",
+          "passed": true,
+          "cpp_seconds": 0.01528859999962151
+        },
+        {
+          "index": 17,
+          "label": "J-random-17",
+          "passed": true,
+          "cpp_seconds": 0.030627599997387733
+        },
+        {
+          "index": 18,
+          "label": "J-random-18",
+          "passed": true,
+          "cpp_seconds": 0.01356810000288533
+        },
+        {
+          "index": 19,
+          "label": "J-random-19",
+          "passed": true,
+          "cpp_seconds": 0.014822299999650568
+        },
+        {
+          "index": 20,
+          "label": "J-random-20",
+          "passed": true,
+          "cpp_seconds": 0.01500089999899501
+        }
+      ]
+    },
+    "K": {
+      "count": 20,
+      "cases": [
+        {
+          "index": 1,
+          "label": "K-sample",
+          "passed": true,
+          "cpp_seconds": 0.11466849999851547
+        },
+        {
+          "index": 2,
+          "label": "K-tiny-classification",
+          "passed": true,
+          "cpp_seconds": 0.014451800001552328
+        },
+        {
+          "index": 3,
+          "label": "K-all-ones-parity",
+          "passed": true,
+          "cpp_seconds": 0.014780999998038169
+        },
+        {
+          "index": 4,
+          "label": "K-ones-threshold",
+          "passed": true,
+          "cpp_seconds": 0.01486039999872446
+        },
+        {
+          "index": 5,
+          "label": "K-max-T",
+          "passed": true,
+          "cpp_seconds": 0.017876500001875684
+        },
+        {
+          "index": 6,
+          "label": "K-all-ones-full",
+          "passed": true,
+          "cpp_seconds": 0.03416329999890877
+        },
+        {
+          "index": 7,
+          "label": "K-all-large-full",
+          "passed": true,
+          "cpp_seconds": 0.043121699993207585
+        },
+        {
+          "index": 8,
+          "label": "K-one-large-odd-ones",
+          "passed": true,
+          "cpp_seconds": 0.035465900000417605
+        },
+        {
+          "index": 9,
+          "label": "K-two-large-even-ones",
+          "passed": true,
+          "cpp_seconds": 0.034142500000598375
+        },
+        {
+          "index": 10,
+          "label": "K-T-and-sum",
+          "passed": true,
+          "cpp_seconds": 0.039080799993826076
+        },
+        {
+          "index": 11,
+          "label": "K-permutation",
+          "passed": true,
+          "cpp_seconds": 0.01429669999924954
+        },
+        {
+          "index": 12,
+          "label": "K-random-12",
+          "passed": true,
+          "cpp_seconds": 0.0148408000022755
+        },
+        {
+          "index": 13,
+          "label": "K-random-13",
+          "passed": true,
+          "cpp_seconds": 0.014648399999714456
+        },
+        {
+          "index": 14,
+          "label": "K-random-14",
+          "passed": true,
+          "cpp_seconds": 0.024287400003231596
+        },
+        {
+          "index": 15,
+          "label": "K-random-15",
+          "passed": true,
+          "cpp_seconds": 0.013804299996991176
+        },
+        {
+          "index": 16,
+          "label": "K-random-16",
+          "passed": true,
+          "cpp_seconds": 0.014991700001701247
+        },
+        {
+          "index": 17,
+          "label": "K-random-17",
+          "passed": true,
+          "cpp_seconds": 0.013634000002639368
+        },
+        {
+          "index": 18,
+          "label": "K-random-18",
+          "passed": true,
+          "cpp_seconds": 0.014144000000669621
+        },
+        {
+          "index": 19,
+          "label": "K-random-19",
+          "passed": true,
+          "cpp_seconds": 0.01666570000088541
+        },
+        {
+          "index": 20,
+          "label": "K-random-20",
+          "passed": true,
+          "cpp_seconds": 0.015353299997514114
+        }
+      ]
+    },
+    "L": {
+      "count": 20,
+      "cases": [
+        {
+          "index": 1,
+          "label": "L-sample",
+          "passed": true,
+          "cpp_seconds": 0.14725339999858988
+        },
+        {
+          "index": 2,
+          "label": "L-tiny",
+          "passed": true,
+          "cpp_seconds": 0.022155600003316067
+        },
+        {
+          "index": 3,
+          "label": "L-max-T-short",
+          "passed": true,
+          "cpp_seconds": 0.014136600002530031
+        },
+        {
+          "index": 4,
+          "label": "L-all-open",
+          "passed": true,
+          "cpp_seconds": 0.031265600002370775
+        },
+        {
+          "index": 5,
+          "label": "L-all-close",
+          "passed": true,
+          "cpp_seconds": 0.029286500001035165
+        },
+        {
+          "index": 6,
+          "label": "L-nested",
+          "passed": true,
+          "cpp_seconds": 0.02717500000289874
+        },
+        {
+          "index": 7,
+          "label": "L-alternating",
+          "passed": true,
+          "cpp_seconds": 0.027884900002391078
+        },
+        {
+          "index": 8,
+          "label": "L-reverse-alternating",
+          "passed": true,
+          "cpp_seconds": 0.042995499999960884
+        },
+        {
+          "index": 9,
+          "label": "L-phase-threshold",
+          "passed": true,
+          "cpp_seconds": 0.014529899999615736
+        },
+        {
+          "index": 10,
+          "label": "L-repeated-score",
+          "passed": true,
+          "cpp_seconds": 0.023426200001267716
+        },
+        {
+          "index": 11,
+          "label": "L-reflection-padding",
+          "passed": true,
+          "cpp_seconds": 0.013856999998097308
+        },
+        {
+          "index": 12,
+          "label": "L-T-and-sum",
+          "passed": true,
+          "cpp_seconds": 0.013937700001406483
+        },
+        {
+          "index": 13,
+          "label": "L-odd-near-limit",
+          "passed": true,
+          "cpp_seconds": 0.02649359999486478
+        },
+        {
+          "index": 14,
+          "label": "L-random-14",
+          "passed": true,
+          "cpp_seconds": 0.014844199999060947
+        },
+        {
+          "index": 15,
+          "label": "L-random-15",
+          "passed": true,
+          "cpp_seconds": 0.016451099996629637
+        },
+        {
+          "index": 16,
+          "label": "L-random-16",
+          "passed": true,
+          "cpp_seconds": 0.014310099999420345
+        },
+        {
+          "index": 17,
+          "label": "L-random-17",
+          "passed": true,
+          "cpp_seconds": 0.013896700002078433
+        },
+        {
+          "index": 18,
+          "label": "L-random-18",
+          "passed": true,
+          "cpp_seconds": 0.014970600001106504
+        },
+        {
+          "index": 19,
+          "label": "L-random-19",
+          "passed": true,
+          "cpp_seconds": 0.01592930000333581
+        },
+        {
+          "index": 20,
+          "label": "L-random-20",
+          "passed": true,
+          "cpp_seconds": 0.015419999996083789
+        }
+      ]
+    },
+    "PREFIX": {
+      "count": 20,
+      "cases": [
+        {
+          "index": 1,
+          "label": "sample-1",
+          "passed": true,
+          "cpp_seconds": 0.10979499999666587
+        },
+        {
+          "index": 2,
+          "label": "sample-2",
+          "passed": true,
+          "cpp_seconds": 0.014008300000568852
+        },
+        {
+          "index": 3,
+          "label": "singleton",
+          "passed": true,
+          "cpp_seconds": 0.014000100003613625
+        },
+        {
+          "index": 4,
+          "label": "identical",
+          "passed": true,
+          "cpp_seconds": 0.015017699995951261
+        },
+        {
+          "index": 5,
+          "label": "descending-prefix-chain",
+          "passed": true,
+          "cpp_seconds": 0.014776199997868389
+        },
+        {
+          "index": 6,
+          "label": "long-common-prefix",
+          "passed": true,
+          "cpp_seconds": 0.015496100000746083
+        },
+        {
+          "index": 7,
+          "label": "different-first-letters",
+          "passed": true,
+          "cpp_seconds": 0.015173500003584195
+        },
+        {
+          "index": 8,
+          "label": "repeated-branches",
+          "passed": true,
+          "cpp_seconds": 0.014505700004519895
+        },
+        {
+          "index": 9,
+          "label": "max-depth-thresholds",
+          "passed": true,
+          "cpp_seconds": 0.015666799998143688
+        },
+        {
+          "index": 10,
+          "label": "shuffled-prefix-chain",
+          "passed": true,
+          "cpp_seconds": 0.014574299995729234
+        },
+        {
+          "index": 11,
+          "label": "max-n-short-strings",
+          "passed": true,
+          "cpp_seconds": 0.08380279999983031
+        },
+        {
+          "index": 12,
+          "label": "max-single-length",
+          "passed": true,
+          "cpp_seconds": 0.04976609999721404
+        },
+        {
+          "index": 13,
+          "label": "max-shared-depth",
+          "passed": true,
+          "cpp_seconds": 0.03650570000172593
+        },
+        {
+          "index": 14,
+          "label": "wide-trie-total-limit",
+          "passed": true,
+          "cpp_seconds": 0.054146800001035444
+        },
+        {
+          "index": 15,
+          "label": "random-1",
+          "passed": true,
+          "cpp_seconds": 0.015473300001758616
+        },
+        {
+          "index": 16,
+          "label": "random-2",
+          "passed": true,
+          "cpp_seconds": 0.014000000002852175
+        },
+        {
+          "index": 17,
+          "label": "random-3",
+          "passed": true,
+          "cpp_seconds": 0.016071899997768924
+        },
+        {
+          "index": 18,
+          "label": "random-4",
+          "passed": true,
+          "cpp_seconds": 0.01554799999576062
+        },
+        {
+          "index": 19,
+          "label": "random-5",
+          "passed": true,
+          "cpp_seconds": 0.014544799996656366
+        },
+        {
+          "index": 20,
+          "label": "random-6",
+          "passed": true,
+          "cpp_seconds": 0.02990940000017872
+        }
+      ]
+    },
+    "GRAPH": {
+      "count": 20,
+      "cases": [
+        {
+          "index": 1,
+          "label": "sample-1",
+          "passed": true,
+          "cpp_seconds": 0.13346910000109347
+        },
+        {
+          "index": 2,
+          "label": "sample-2",
+          "passed": true,
+          "cpp_seconds": 0.02147980000154348
+        },
+        {
+          "index": 3,
+          "label": "minimum-farthest",
+          "passed": true,
+          "cpp_seconds": 0.013714000000618398
+        },
+        {
+          "index": 4,
+          "label": "chain-repeated-farthest",
+          "passed": true,
+          "cpp_seconds": 0.013779699998849537
+        },
+        {
+          "index": 5,
+          "label": "star-tree",
+          "passed": true,
+          "cpp_seconds": 0.015382600002340041
+        },
+        {
+          "index": 6,
+          "label": "cycle-alternative-paths",
+          "passed": true,
+          "cpp_seconds": 0.013584500004071742
+        },
+        {
+          "index": 7,
+          "label": "complete-small",
+          "passed": true,
+          "cpp_seconds": 0.013842799999110866
+        },
+        {
+          "index": 8,
+          "label": "optimal-not-heaviest",
+          "passed": true,
+          "cpp_seconds": 0.02597760000207927
+        },
+        {
+          "index": 9,
+          "label": "all-same-point-no-effect",
+          "passed": true,
+          "cpp_seconds": 0.013276699995913077
+        },
+        {
+          "index": 10,
+          "label": "one-global-change",
+          "passed": true,
+          "cpp_seconds": 0.014733999996678904
+        },
+        {
+          "index": 11,
+          "label": "max-tree-distances",
+          "passed": true,
+          "cpp_seconds": 0.09947439999814378
+        },
+        {
+          "index": 12,
+          "label": "n-m-k-limit-cycle",
+          "passed": true,
+          "cpp_seconds": 0.10653090000414522
+        },
+        {
+          "index": 13,
+          "label": "dense-many-routes",
+          "passed": true,
+          "cpp_seconds": 0.021887400005653035
+        },
+        {
+          "index": 14,
+          "label": "route-multiplicity-limit",
+          "passed": true,
+          "cpp_seconds": 0.01588620000256924
+        },
+        {
+          "index": 15,
+          "label": "random-1",
+          "passed": true,
+          "cpp_seconds": 0.01557660000253236
+        },
+        {
+          "index": 16,
+          "label": "random-2",
+          "passed": true,
+          "cpp_seconds": 0.014773300004890189
+        },
+        {
+          "index": 17,
+          "label": "random-3",
+          "passed": true,
+          "cpp_seconds": 0.01764059999550227
+        },
+        {
+          "index": 18,
+          "label": "random-4",
+          "passed": true,
+          "cpp_seconds": 0.014594000000215601
+        },
+        {
+          "index": 19,
+          "label": "random-5",
+          "passed": true,
+          "cpp_seconds": 0.01687280000624014
+        },
+        {
+          "index": 20,
+          "label": "random-6",
+          "passed": true,
+          "cpp_seconds": 0.01746100000309525
+        }
+      ]
+    }
+  },
+  "passed": true,
+  "elapsed_seconds": 25.779602100003103
+}

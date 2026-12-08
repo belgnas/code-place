@@ -1,0 +1,95 @@
+<!-- 本文件由 生成录题HTML.py 自动生成；要改题面请改 md 后重新运行 -->
+<!-- 标题（填到“标题”输入框）：L Sub-RBS（困难版） -->
+
+<!-- ================= 字段：题目描述 ================= -->
+<div>
+给定长度为 <img src="https://www.nowcoder.com/equation?tex=n" alt="n" />、仅包含 <code>(</code> 和 <code>)</code> 的字符串 <img src="https://www.nowcoder.com/equation?tex=s" alt="s" />，不保证其为合法括号序列。
+</div>
+<br />
+<div>
+括号序列 <img src="https://www.nowcoder.com/equation?tex=a" alt="a" /> <strong>优于</strong> <img src="https://www.nowcoder.com/equation?tex=b" alt="b" />，当且仅当满足以下任一条件：
+</div>
+<br />
+<ul>
+	<li><img src="https://www.nowcoder.com/equation?tex=b" alt="b" /> 是 <img src="https://www.nowcoder.com/equation?tex=a" alt="a" /> 的真前缀。</li>
+	<li>在两者第一个不同的位置，<img src="https://www.nowcoder.com/equation?tex=a" alt="a" /> 的字符为 <code>(</code>，<img src="https://www.nowcoder.com/equation?tex=b" alt="b" /> 的字符为 <code>)</code>。</li>
+</ul>
+<br />
+<div>
+<strong>合法括号序列</strong>：左右括号总数相等，且任意前缀中左括号数量不少于右括号数量。
+</div>
+<br />
+<div>
+<strong>子序列</strong>：删除原序列中的若干字符后得到的序列，保留字符的相对顺序，不要求连续。
+</div>
+<br />
+<div>
+定义括号序列 <img src="https://www.nowcoder.com/equation?tex=u" alt="u" /> 的得分：
+</div>
+<br />
+<ul>
+	<li>若 <img src="https://www.nowcoder.com/equation?tex=u" alt="u" /> 不是合法括号序列，得分为 <img src="https://www.nowcoder.com/equation?tex=0" alt="0" />。</li>
+	<li>否则，在 <img src="https://www.nowcoder.com/equation?tex=u" alt="u" /> 的合法括号子序列中，求优于 <img src="https://www.nowcoder.com/equation?tex=u" alt="u" /> 的子序列的最大长度，作为得分；不存在时得分为 <img src="https://www.nowcoder.com/equation?tex=0" alt="0" />。</li>
+</ul>
+<br />
+<div>
+求 <img src="https://www.nowcoder.com/equation?tex=s" alt="s" /> 的所有非空子序列的得分之和，对 <img src="https://www.nowcoder.com/equation?tex=998244353" alt="998244353" /> 取模。
+</div>
+
+<!-- ================= 字段：输入描述 ================= -->
+<div>
+第一行输入测试用例数 <img src="https://www.nowcoder.com/equation?tex=T" alt="T" />。
+</div>
+<br />
+<div>
+每个测试用例：
+</div>
+<br />
+<ul>
+	<li>第一行输入整数 <img src="https://www.nowcoder.com/equation?tex=n" alt="n" />。</li>
+	<li>第二行输入长度为 <img src="https://www.nowcoder.com/equation?tex=n" alt="n" /> 的字符串 <img src="https://www.nowcoder.com/equation?tex=s" alt="s" />，仅包含 <code>(</code> 和 <code>)</code>。</li>
+</ul>
+<br />
+<div>
+数据范围：<img src="https://www.nowcoder.com/equation?tex=1%20%5Cle%20T%20%5Cle%2030" alt="1 \le T \le 30" />，<img src="https://www.nowcoder.com/equation?tex=1%20%5Cle%20n%20%5Cle%20100" alt="1 \le n \le 100" />，所有测试用例的 <img src="https://www.nowcoder.com/equation?tex=n" alt="n" /> 之和不超过 <img src="https://www.nowcoder.com/equation?tex=100" alt="100" />。
+</div>
+
+<!-- ================= 字段：输出描述 ================= -->
+<div>
+每个测试用例输出所有非空子序列的得分之和对 <img src="https://www.nowcoder.com/equation?tex=998244353" alt="998244353" /> 取模后的结果。
+</div>
+
+<!-- ================= 字段：补充说明 ================= -->
+<div>
+第一组中，唯一的非空子序列是 <code>(</code>，它不是合法括号序列，得分为 <img src="https://www.nowcoder.com/equation?tex=0" alt="0" />，因此答案为 <img src="https://www.nowcoder.com/equation?tex=0" alt="0" />。
+</div>
+<br />
+<div>
+第二组中，子序列 <img src="https://www.nowcoder.com/equation?tex=u%3D" alt="u=" /> <code>()()()</code> 是合法括号序列，可以选择它的子序列 <img src="https://www.nowcoder.com/equation?tex=r%3D" alt="r=" /> <code>(())</code>。两者第一次不同的位置是第 <img src="https://www.nowcoder.com/equation?tex=2" alt="2" /> 位：<img src="https://www.nowcoder.com/equation?tex=r" alt="r" /> 为 <code>(</code>，<img src="https://www.nowcoder.com/equation?tex=u" alt="u" /> 为 <code>)</code>，所以 <img src="https://www.nowcoder.com/equation?tex=r" alt="r" /> 优于 <img src="https://www.nowcoder.com/equation?tex=u" alt="u" />，<img src="https://www.nowcoder.com/equation?tex=u" alt="u" /> 的得分为 <img src="https://www.nowcoder.com/equation?tex=4" alt="4" />。
+</div>
+<br />
+<div>
+第二组中其他所有非空子序列的得分均为 <img src="https://www.nowcoder.com/equation?tex=0" alt="0" />，因此总和为 <img src="https://www.nowcoder.com/equation?tex=4" alt="4" />。
+</div>
+
+<!-- ================= 样例：下面是纯文本，请粘到“样例输入/输出”框 =================
+样例 1 输入
+5
+1
+(
+6
+()()()
+6
+(())()
+8
+(())()()
+22
+()()())()()(()()()((()
+样例 1 输出
+0
+4
+0
+22
+563070
+
+-->

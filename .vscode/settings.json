@@ -1,4 +1,42 @@
 {
     "cmake.ignoreCMakeListsMissing": true,
-    "Codegeex.RepoIndex": true
+
+    // ===== LeetCode 插件（ccagml/leetcode-extension，简称 LCPR）=====
+    // 中国站
+    "leetcode-problem-rating.endpoint": "leetcode-cn",
+    // 默认语言 C++
+    "leetcode-problem-rating.defaultLanguage": "cpp",
+    // 清空插件自带的头文件模板，避免覆盖你自己 c++/template.cpp 的风格
+    // （若骨架文件里出现红波浪线，可在设置里把这段填成 "#include <bits/stdc++.h>", "using namespace std;"）
+    "leetcode-problem-rating.includeTemplates": [],
+    // 题目列表按难度分升序（灵神题单就是按分数排的）
+    "leetcode-problem-rating.problems.sortStrategy": "Score (Ascending)",
+    // 复习提醒节点：1/2/4/7/15/30 天（配合二刷机制）
+    "leetcode-problem-rating.editor.bricksReviewDay": [1, 2, 4, 7, 15, 30],
+    // 显示计时器（记录每题用时，对应题解里的「一刷用时」）
+    "leetcode-problem-rating.enableTimerBar": true,
+
+    // ===== 工作目录（A 方案：用插件生成带签名的文件）=====
+    // 【必须设】否则插件会把文件扔到 ~/.lcpr（工作区外）
+    // 插件生成的文件长这样：643.maximum-average-subarray-i.cpp
+    "leetcode-problem-rating.workspaceFolder": "C:\\Users\\belgnas\\Desktop\\computer\\code\\算法\\LeetCode",
+    // 想按专题生成时，用命令面板「LeetCode: 设置工作目录」在这里切换
+    "leetcode-problem-rating.workspaceFolderList": [
+        "C:\\Users\\belgnas\\Desktop\\computer\\code\\算法\\LeetCode",
+        "C:\\Users\\belgnas\\Desktop\\computer\\code\\算法\\LeetCode\\01-滑动窗口与双指针",
+        "C:\\Users\\belgnas\\Desktop\\computer\\code\\算法\\LeetCode\\02-二分算法",
+        "C:\\Users\\belgnas\\Desktop\\computer\\code\\算法\\LeetCode\\03-链表",
+        "C:\\Users\\belgnas\\Desktop\\computer\\code\\算法\\LeetCode\\04-二叉树",
+        "C:\\Users\\belgnas\\Desktop\\computer\\code\\算法\\LeetCode\\05-回溯",
+        "C:\\Users\\belgnas\\Desktop\\computer\\code\\算法\\LeetCode\\06-递归",
+        "C:\\Users\\belgnas\\Desktop\\computer\\code\\算法\\LeetCode\\07-动态规划"
+    ],
+
+    // 注意：这个 filePath 配置在 LCPR 里是**失效的**（源码从未读取），保留仅为兼容
+    "leetcode-problem-rating.filePath": {
+        "default": {
+            "folder": "",
+            "filename": "${id}_${PascalCaseName}.${ext}"
+        }
+    }
 }

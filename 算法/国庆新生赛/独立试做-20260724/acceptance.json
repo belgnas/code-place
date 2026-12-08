@@ -1,0 +1,70 @@
+{
+  "I": {
+    "status": "PASS",
+    "returncode": 0,
+    "actual": [
+      "-1",
+      "6",
+      "-1"
+    ],
+    "expected": [
+      "-1",
+      "6",
+      "-1"
+    ]
+  },
+  "J": {
+    "status": "PASS",
+    "returncode": 0,
+    "actual": [
+      "2",
+      "3",
+      "3",
+      "2",
+      "3",
+      "6",
+      "100000"
+    ],
+    "expected": [
+      "2",
+      "3",
+      "3",
+      "2",
+      "3",
+      "6",
+      "100000"
+    ]
+  },
+  "K": {
+    "status": "PASS",
+    "returncode": 0,
+    "actual": [
+      "Bob",
+      "Alice",
+      "Alice"
+    ],
+    "expected": [
+      "Bob",
+      "Alice",
+      "Alice"
+    ]
+  },
+  "L": {
+    "status": "PASS",
+    "returncode": 0,
+    "actual": [
+      "0",
+      "4",
+      "0",
+      "22",
+      "563070"
+    ],
+    "expected": [
+      "0",
+      "4",
+      "0",
+      "22",
+      "563070"
+    ]
+  }
+}

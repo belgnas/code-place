@@ -1,0 +1,76 @@
+<!-- 本文件由 生成录题HTML.py 自动生成；要改题面请改 md 后重新运行 -->
+<!-- 标题（填到“标题”输入框）：I Sub-RBS（简单版） -->
+
+<!-- ================= 字段：题目描述 ================= -->
+<div>
+给定长度为 <img src="https://www.nowcoder.com/equation?tex=n" alt="n" /> 的合法括号序列 <img src="https://www.nowcoder.com/equation?tex=s" alt="s" />，求一个非空合法括号子序列 <img src="https://www.nowcoder.com/equation?tex=r" alt="r" /> 的最大长度，要求 <img src="https://www.nowcoder.com/equation?tex=r" alt="r" /> 优于 <img src="https://www.nowcoder.com/equation?tex=s" alt="s" />。不存在时输出 <img src="https://www.nowcoder.com/equation?tex=-1" alt="-1" />。
+</div>
+<br />
+<div>
+括号序列 <img src="https://www.nowcoder.com/equation?tex=a" alt="a" /> <strong>优于</strong> <img src="https://www.nowcoder.com/equation?tex=b" alt="b" />，当且仅当满足以下任一条件：
+</div>
+<br />
+<ul>
+	<li><img src="https://www.nowcoder.com/equation?tex=b" alt="b" /> 是 <img src="https://www.nowcoder.com/equation?tex=a" alt="a" /> 的真前缀。</li>
+	<li>在两者第一个不同的位置，<img src="https://www.nowcoder.com/equation?tex=a" alt="a" /> 的字符为 <code>(</code>，<img src="https://www.nowcoder.com/equation?tex=b" alt="b" /> 的字符为 <code>)</code>。</li>
+</ul>
+<br />
+<div>
+<strong>合法括号序列</strong>：左右括号总数相等，且任意前缀中左括号数量不少于右括号数量。
+</div>
+<br />
+<div>
+<strong>子序列</strong>：删除原序列中的若干字符后得到的序列，保留字符的相对顺序，不要求连续。
+</div>
+
+<!-- ================= 字段：输入描述 ================= -->
+<div>
+第一行输入测试用例数 <img src="https://www.nowcoder.com/equation?tex=T" alt="T" />。
+</div>
+<br />
+<div>
+每个测试用例：
+</div>
+<br />
+<ul>
+	<li>第一行输入整数 <img src="https://www.nowcoder.com/equation?tex=n" alt="n" />。</li>
+	<li>第二行输入长度为 <img src="https://www.nowcoder.com/equation?tex=n" alt="n" /> 的字符串 <img src="https://www.nowcoder.com/equation?tex=s" alt="s" />，仅包含 <code>(</code> 和 <code>)</code>，保证是合法括号序列。</li>
+</ul>
+<br />
+<div>
+数据范围：<img src="https://www.nowcoder.com/equation?tex=1%20%5Cle%20T%20%5Cle%2010%5E4" alt="1 \le T \le 10^4" />，<img src="https://www.nowcoder.com/equation?tex=2%20%5Cle%20n%20%5Cle%202%20%5Ccdot%2010%5E5" alt="2 \le n \le 2 \cdot 10^5" />，<img src="https://www.nowcoder.com/equation?tex=n" alt="n" /> 为偶数，所有测试用例的 <img src="https://www.nowcoder.com/equation?tex=n" alt="n" /> 之和不超过 <img src="https://www.nowcoder.com/equation?tex=2%20%5Ccdot%2010%5E5" alt="2 \cdot 10^5" />。
+</div>
+
+<!-- ================= 字段：输出描述 ================= -->
+<div>
+每个测试用例输出满足条件的子序列的最大长度；不存在时输出 <img src="https://www.nowcoder.com/equation?tex=-1" alt="-1" />。
+</div>
+
+<!-- ================= 字段：补充说明 ================= -->
+<div>
+第一组中，唯一的非空合法括号子序列是 <code>()</code> 本身，它不优于原序列，因此输出 <img src="https://www.nowcoder.com/equation?tex=-1" alt="-1" />。
+</div>
+<br />
+<div>
+第二组中，可以选择子序列 <code>((()))</code>。它与原序列第一次不同的位置是第 <img src="https://www.nowcoder.com/equation?tex=3" alt="3" /> 位：子序列为 <code>(</code>，原序列为 <code>)</code>，所以它优于原序列。满足条件的最大长度为 <img src="https://www.nowcoder.com/equation?tex=6" alt="6" />。
+</div>
+<br />
+<div>
+第三组中，不存在满足条件的子序列，因此输出 <img src="https://www.nowcoder.com/equation?tex=-1" alt="-1" />。
+</div>
+
+<!-- ================= 样例：下面是纯文本，请粘到“样例输入/输出”框 =================
+样例 1 输入
+3
+2
+()
+8
+(()(()))
+6
+(())()
+样例 1 输出
+-1
+6
+-1
+
+-->

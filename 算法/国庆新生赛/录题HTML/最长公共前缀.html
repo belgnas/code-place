@@ -1,0 +1,97 @@
+<!-- 本文件由 生成录题HTML.py 自动生成；要改题面请改 md 后重新运行 -->
+<!-- 标题（填到“标题”输入框）：最长公共前缀 -->
+
+<!-- ================= 字段：题目描述 ================= -->
+<blockquote>
+我将用最直白、最不绕弯子、最透彻、最尖锐、最深刻、最现实、最不加修饰、最不迂回、最不兜圈子、最不迂回曲折、最扎心、最硬核、最干脆、最利落、最爽快、最果断、最不墨迹、最不拖拉、最不拖泥带水、最戳痛点、最不留情面、最不讲人情、最不讲场面、最不顾体面、最一针见血、最开门见山、最单刀直入、最直击要害、最直击核心、最撕破表象、最撕开伪装、最不铺垫、最不客套、最不寒暄、最不逢迎、最不虚伪、最不煽情、最不矫情、最不造作、最不内耗、最不废话、最不赘述、最不冗余、最不空洞、最不拐弯、最不绕路、最不磨叽、最不扭捏、最不扭扭捏捏、最不装腔、最不做作、最不端着、最不摆架子、最不故作高深、最不故作姿态......的话告诉你这道题目：
+</blockquote>
+<br />
+<div>
+给定 <img src="https://www.nowcoder.com/equation?tex=n" alt="n" /> 个非空小写英文字符串 <img src="https://www.nowcoder.com/equation?tex=s_1%2Cs_2%2C%5Cldots%2Cs_n" alt="s_1,s_2,\ldots,s_n" />。
+</div>
+<br />
+<div>
+对于 <img src="https://www.nowcoder.com/equation?tex=1%5Cle%20j%5Cle%20i%5Cle%20n" alt="1\le j\le i\le n" />，从前 <img src="https://www.nowcoder.com/equation?tex=i" alt="i" /> 个字符串中恰好选择 <img src="https://www.nowcoder.com/equation?tex=j" alt="j" /> 个，定义 <img src="https://www.nowcoder.com/equation?tex=f_%7Bi%2Cj%7D" alt="f_{i,j}" /> 为这些字符串的最长公共前缀长度的最大值。
+</div>
+<br />
+<div>
+<strong>最长公共前缀</strong>：同时为所选每个字符串前缀的最长字符串。只选择一个字符串时，最长公共前缀是它本身。
+</div>
+<br />
+<div>
+对每个 <img src="https://www.nowcoder.com/equation?tex=i%3D1%2C2%2C%5Cldots%2Cn" alt="i=1,2,\ldots,n" />，求：
+</div>
+<br />
+<div>
+<img src="https://www.nowcoder.com/equation?tex=%5Csum_%7Bj%3D1%7D%5E%7Bi%7D(f_%7Bi%2Cj%7D%5Coplus%20j)." alt="\sum_{j=1}^{i}(f_{i,j}\oplus j)." />
+</div>
+<br />
+<div>
+其中 <img src="https://www.nowcoder.com/equation?tex=%5Coplus" alt="\oplus" /> 是按位异或，外层求和是普通加法。
+</div>
+
+<!-- ================= 字段：输入描述 ================= -->
+<div>
+第一行输入整数 <img src="https://www.nowcoder.com/equation?tex=n" alt="n" />。
+</div>
+<br />
+<div>
+接下来 <img src="https://www.nowcoder.com/equation?tex=n" alt="n" /> 行，第 <img src="https://www.nowcoder.com/equation?tex=i" alt="i" /> 行输入字符串 <img src="https://www.nowcoder.com/equation?tex=s_i" alt="s_i" />，非空且仅包含小写英文字母。
+</div>
+<br />
+<div>
+数据范围：<img src="https://www.nowcoder.com/equation?tex=1%5Cle%20n%5Cle%205%5Ccdot%2010%5E5" alt="1\le n\le 5\cdot 10^5" />，所有字符串的长度之和不超过 <img src="https://www.nowcoder.com/equation?tex=5%5Ccdot%2010%5E5" alt="5\cdot 10^5" />。
+</div>
+
+<!-- ================= 字段：输出描述 ================= -->
+<div>
+输出 <img src="https://www.nowcoder.com/equation?tex=n" alt="n" /> 行，第 <img src="https://www.nowcoder.com/equation?tex=i" alt="i" /> 行输出 <img src="https://www.nowcoder.com/equation?tex=%5Csum_%7Bj%3D1%7D%5E%7Bi%7D(f_%7Bi%2Cj%7D%5Coplus%20j)" alt="\sum_{j=1}^{i}(f_{i,j}\oplus j)" />。
+</div>
+
+<!-- ================= 字段：补充说明 ================= -->
+<div>
+样例 <img src="https://www.nowcoder.com/equation?tex=1" alt="1" /> 中，当 <img src="https://www.nowcoder.com/equation?tex=i%3D1" alt="i=1" /> 时，只能选择字符串 <code>a</code>，因此 <img src="https://www.nowcoder.com/equation?tex=f_%7B1%2C1%7D%3D1" alt="f_{1,1}=1" />，答案为 <img src="https://www.nowcoder.com/equation?tex=1%5Coplus%201%3D0" alt="1\oplus 1=0" />。
+</div>
+<br />
+<div>
+当 <img src="https://www.nowcoder.com/equation?tex=i%3D2" alt="i=2" /> 时，前两个字符串为 <code>a</code> 和 <code>ab</code>：只选择一个字符串时最大公共前缀长度为 <img src="https://www.nowcoder.com/equation?tex=2" alt="2" />；选择两个时最长公共前缀为 <code>a</code>，长度为 <img src="https://www.nowcoder.com/equation?tex=1" alt="1" />。因此答案为：
+</div>
+<br />
+<div>
+<img src="https://www.nowcoder.com/equation?tex=(2%5Coplus%201)%2B(1%5Coplus%202)%3D3%2B3%3D6." alt="(2\oplus 1)+(1\oplus 2)=3+3=6." />
+</div>
+
+<!-- ================= 样例：下面是纯文本，请粘到“样例输入/输出”框 =================
+样例 1 输入
+4
+a
+ab
+abc
+abcd
+样例 1 输出
+0
+6
+4
+12
+
+样例 2 输入
+8
+ab
+b
+ba
+ab
+aa
+ba
+a
+bb
+样例 2 输出
+3
+5
+9
+10
+14
+20
+28
+36
+
+-->

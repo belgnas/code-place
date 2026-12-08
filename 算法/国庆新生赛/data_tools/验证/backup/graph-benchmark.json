@@ -1,0 +1,196 @@
+{
+  "problem": "GRAPH",
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "seed": 20261001,
+  "full20_generate_seconds": 2.012182,
+  "full20_resolve_seconds": 1.967409,
+  "process_peak_working_set_MiB": 23.43,
+  "cases": [
+    {
+      "index": 1,
+      "label": "sample-1",
+      "n": 6,
+      "m": 5,
+      "k": 2,
+      "solve_seconds": 5.9e-05,
+      "validate_seconds": 3.8e-05
+    },
+    {
+      "index": 2,
+      "label": "sample-2",
+      "n": 5,
+      "m": 5,
+      "k": 4,
+      "solve_seconds": 5.2e-05,
+      "validate_seconds": 3.4e-05
+    },
+    {
+      "index": 3,
+      "label": "minimum-farthest",
+      "n": 2,
+      "m": 1,
+      "k": 1,
+      "solve_seconds": 2.3e-05,
+      "validate_seconds": 1.4e-05
+    },
+    {
+      "index": 4,
+      "label": "chain-repeated-farthest",
+      "n": 9,
+      "m": 8,
+      "k": 24,
+      "solve_seconds": 9.2e-05,
+      "validate_seconds": 6.7e-05
+    },
+    {
+      "index": 5,
+      "label": "star-tree",
+      "n": 9,
+      "m": 8,
+      "k": 28,
+      "solve_seconds": 0.000194,
+      "validate_seconds": 7.1e-05
+    },
+    {
+      "index": 6,
+      "label": "cycle-alternative-paths",
+      "n": 8,
+      "m": 8,
+      "k": 8,
+      "solve_seconds": 0.000102,
+      "validate_seconds": 4.2e-05
+    },
+    {
+      "index": 7,
+      "label": "complete-small",
+      "n": 7,
+      "m": 21,
+      "k": 49,
+      "solve_seconds": 0.000334,
+      "validate_seconds": 0.000136
+    },
+    {
+      "index": 8,
+      "label": "optimal-not-heaviest",
+      "n": 4,
+      "m": 3,
+      "k": 15,
+      "solve_seconds": 5.7e-05,
+      "validate_seconds": 3.6e-05
+    },
+    {
+      "index": 9,
+      "label": "all-same-point-no-effect",
+      "n": 5,
+      "m": 4,
+      "k": 20,
+      "solve_seconds": 4.7e-05,
+      "validate_seconds": 4.5e-05
+    },
+    {
+      "index": 10,
+      "label": "one-global-change",
+      "n": 4,
+      "m": 3,
+      "k": 20,
+      "solve_seconds": 6.3e-05,
+      "validate_seconds": 4.2e-05
+    },
+    {
+      "index": 11,
+      "label": "max-tree-distances",
+      "n": 1000,
+      "m": 999,
+      "k": 1000,
+      "solve_seconds": 0.913188,
+      "validate_seconds": 0.005725
+    },
+    {
+      "index": 12,
+      "label": "n-m-k-limit-cycle",
+      "n": 1000,
+      "m": 1000,
+      "k": 1000,
+      "solve_seconds": 0.770213,
+      "validate_seconds": 0.005226
+    },
+    {
+      "index": 13,
+      "label": "dense-many-routes",
+      "n": 45,
+      "m": 990,
+      "k": 1000,
+      "solve_seconds": 0.163749,
+      "validate_seconds": 0.004521
+    },
+    {
+      "index": 14,
+      "label": "route-multiplicity-limit",
+      "n": 120,
+      "m": 119,
+      "k": 1000,
+      "solve_seconds": 0.002236,
+      "validate_seconds": 0.001897
+    },
+    {
+      "index": 15,
+      "label": "random-1",
+      "n": 105,
+      "m": 201,
+      "k": 236,
+      "solve_seconds": 0.027341,
+      "validate_seconds": 0.000959
+    },
+    {
+      "index": 16,
+      "label": "random-2",
+      "n": 65,
+      "m": 181,
+      "k": 51,
+      "solve_seconds": 0.0086,
+      "validate_seconds": 0.000642
+    },
+    {
+      "index": 17,
+      "label": "random-3",
+      "n": 127,
+      "m": 256,
+      "k": 32,
+      "solve_seconds": 0.010982,
+      "validate_seconds": 0.000846
+    },
+    {
+      "index": 18,
+      "label": "random-4",
+      "n": 133,
+      "m": 335,
+      "k": 99,
+      "solve_seconds": 0.029829,
+      "validate_seconds": 0.001184
+    },
+    {
+      "index": 19,
+      "label": "random-5",
+      "n": 82,
+      "m": 228,
+      "k": 146,
+      "solve_seconds": 0.021225,
+      "validate_seconds": 0.000909
+    },
+    {
+      "index": 20,
+      "label": "random-6",
+      "n": 66,
+      "m": 181,
+      "k": 239,
+      "solve_seconds": 0.019023,
+      "validate_seconds": 0.000928
+    }
+  ],
+  "checks": [
+    "full20 legality and output recomputation",
+    "small count 0/1/2/3/10/20/25",
+    "same-seed deterministic",
+    "small generated list prefix consistency"
+  ]
+}

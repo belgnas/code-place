@@ -1,0 +1,83 @@
+<!-- 本文件由 生成录题HTML.py 自动生成；要改题面请改 md 后重新运行 -->
+<!-- 标题（填到“标题”输入框）：K. deepseek vs 豆包 -->
+
+<!-- ================= 字段：题目描述 ================= -->
+<blockquote>
+本题灵感来自：<a href="https://www.bilibili.com/video/BV1MNYy6WEgY/?share_source=copy_web&amp;vd_source=f3ec6b84e0091c47f20866e62a1d8882">【琵琶曲 | 大肥鱼 vs 豆包】</a>
+</blockquote>
+<br />
+<div>
+<strong>大肥鱼</strong> 和 <strong>豆姐</strong> 正在玩一个射击游戏，后文统称为 <strong>Deepseek</strong> 和 <strong>Doubao</strong>，游戏规则如下：
+</div>
+<br />
+<div>
+有 <img src="https://www.nowcoder.com/equation?tex=n" alt="n" /> 个弹夹，第 <img src="https://www.nowcoder.com/equation?tex=i" alt="i" /> 个弹夹里有 <img src="https://www.nowcoder.com/equation?tex=a_i" alt="a_i" /> 颗子弹。Deepseek 和 Doubao 轮流操作，Deepseek <strong>先手</strong>。
+</div>
+<br />
+<div>
+每次操作时：
+</div>
+<br />
+<ol>
+	<li>由当前 AI 娘 的对手选择一个有子弹（非空）的弹夹。</li>
+	<li>当前 AI 娘 从指定弹夹中打出至少一颗子弹，可以打空该弹夹。</li>
+</ol>
+<br />
+<div>
+打出最后一颗子弹的 AI 娘 获胜。双方都采用最优策略，求获胜者。
+</div>
+
+<!-- ================= 字段：输入描述 ================= -->
+<div>
+第一行输入测试用例数 <img src="https://www.nowcoder.com/equation?tex=T" alt="T" />。
+</div>
+<br />
+<div>
+每个测试用例：
+</div>
+<br />
+<ul>
+	<li>第一行输入整数 <img src="https://www.nowcoder.com/equation?tex=n" alt="n" />。</li>
+	<li>第二行输入 <img src="https://www.nowcoder.com/equation?tex=n" alt="n" /> 个整数 <img src="https://www.nowcoder.com/equation?tex=a_1%2Ca_2%2C%5Cldots%2Ca_n" alt="a_1,a_2,\ldots,a_n" />。</li>
+</ul>
+<br />
+<div>
+数据范围：<img src="https://www.nowcoder.com/equation?tex=1%20%5Cle%20T%20%5Cle%2010%5E4" alt="1 \le T \le 10^4" />，<img src="https://www.nowcoder.com/equation?tex=1%20%5Cle%20n%20%5Cle%202%20%5Ccdot%2010%5E5" alt="1 \le n \le 2 \cdot 10^5" />，<img src="https://www.nowcoder.com/equation?tex=1%20%5Cle%20a_i%20%5Cle%2010%5E9" alt="1 \le a_i \le 10^9" />，所有测试用例的 <img src="https://www.nowcoder.com/equation?tex=n" alt="n" /> 之和不超过 <img src="https://www.nowcoder.com/equation?tex=2%20%5Ccdot%2010%5E5" alt="2 \cdot 10^5" />。
+</div>
+
+<!-- ================= 字段：输出描述 ================= -->
+<div>
+每个测试用例输出获胜者的名字：<code>Deepseek</code> 或 <code>Doubao</code>。
+</div>
+
+<!-- ================= 字段：补充说明 ================= -->
+<div>
+第一组中，一种可能的游戏过程如下：
+</div>
+<br />
+<ol>
+	<li>Doubao 选择第 <img src="https://www.nowcoder.com/equation?tex=1" alt="1" /> 个弹夹，Deepseek 打出其中的 <img src="https://www.nowcoder.com/equation?tex=1" alt="1" /> 颗子弹。</li>
+	<li>Deepseek 选择第 <img src="https://www.nowcoder.com/equation?tex=3" alt="3" /> 个弹夹，Doubao 打出其中的 <img src="https://www.nowcoder.com/equation?tex=2" alt="2" /> 颗子弹。</li>
+	<li>Doubao 选择第 <img src="https://www.nowcoder.com/equation?tex=3" alt="3" /> 个弹夹，Deepseek 打出其中剩余的 <img src="https://www.nowcoder.com/equation?tex=1" alt="1" /> 颗子弹。</li>
+	<li>Deepseek 选择第 <img src="https://www.nowcoder.com/equation?tex=2" alt="2" /> 个弹夹，Doubao 打出其中的 <img src="https://www.nowcoder.com/equation?tex=2" alt="2" /> 颗子弹，打出了最后一颗子弹并获胜。</li>
+</ol>
+<br />
+<div>
+第二组中，只有一个弹夹且其中只有一颗子弹。Doubao 只能选择这个弹夹，Deepseek 打出这颗子弹并获胜。
+</div>
+
+<!-- ================= 样例：下面是纯文本，请粘到“样例输入/输出”框 =================
+样例 1 输入
+3
+3
+1 2 3
+1
+1
+5
+10 3 4 7 4
+样例 1 输出
+Doubao
+Deepseek
+Deepseek
+
+-->
